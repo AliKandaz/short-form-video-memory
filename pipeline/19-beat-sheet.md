@@ -7,7 +7,8 @@ the make-believe coin tree and Zack D. Films' video weighed). The script is `19-
 with the street card); the bill is `19-bill.md` ($121,134, spoken "about a hundred and twenty thousand dollars").
 Balance at the start: 336.14 Higgsfield credits (Ultra; the plan renews about 11 Dec 2026). **Gate B approved on 29 Nov
 2026** (the quote of 190.13). **Gate C shown on 29 Nov 2026:** 28 stage pictures and the whole narration; 28.58 credits
-spent (19 picture tries 23.75, one narration take 4.83); no clip rendered. **Gate C approved on 29 Nov 2026.** **Gate D shown on 29 Nov 2026:** the pilot (the hook and loop 5), five clips all usable at the first render; 60.83 credits spent in all.
+spent (19 picture tries 23.75, one narration take 4.83); no clip rendered. **Gate C approved on 29 Nov 2026.** **Gate D shown and approved on 29 Nov 2026:** the pilot (the hook and loop 5), five clips all usable at the first render.
+**Finished on 29 Nov 2026:** 65.27 s with the street card, 134.33 credits of the 190.13 quote, the bill $121,134; not posted.
 
 ## Gate A
 
@@ -323,3 +324,36 @@ Spend at Gate D: 60.83 of the 190.13 quote (pictures 23.75, narration 4.83, clip
 `work/pilot.mp4` and the clips as they came `work/pilot_natural.mp4` in the session's work folder; `19-pilot-hook.jpg`,
 `19-pilot-steps.jpg` and `19-pilot-joins.jpg` here. F4's upload (ca76dea4) is from before the plank was taken out of
 it: it is uploaded again before FC4 and W4_1.
+
+## Steps 8–12: the rest, the edit, delivery (29 Nov 2026, after Gate D was approved)
+
+**The other 18 clips** (`wan2_7`, 70.50): all started and ended on their pictures within 0.2 px; 17 usable at the first
+render. **One re-render (3.00):** the well pipe (W1_1) rose up out of the groundwater in try A, which reads as growing;
+try B ("driven straight down … like a post … it does not rise up from below") drives it down from above the lawn. 23 clips
+in the video, 24 rendered. What each does, read off strips and the motion inside each part's own box (`19-build.py`
+READ, SETTLE): the pennies turn copper in 1 s and darken; the pump falls in from the top; the drip ring drops round the
+trunk and the pennies glow back to gold; the branch breaks and lands at the fence foot; the left prop tumbles in from the
+upper left, the right one drops straight down, the back one pops up behind the trunk; the coins rain and smash the
+greenhouse roof; the shaker rolls in from the right and clamps the trunk, the tray from the left, the bin from the left;
+the shake pours the coins into the tray and the bin; the roots break the footing and crack the wall; the first barrier
+sheet drops into the cut face, the second and third panels fly in from the left and land upright; the last shot shakes
+the tree again under the net, the crows circling outside.
+
+**The edit** (`19-build.py full`, the narration of the pilot `narr_pilot`, 63.66 s): one view all through, so the slow
+push-in breathes (in to 1.05 and back over 22 s, at most 0.71% a second) instead of snapping back. Every step lands on
+its word (0.00 s off on all fifteen); every failure starts on its "But" and plays to its end; the hook's kling rendering
+switches to FC1's wan2_7 one in the 0.25 s rest before the first "But". **Joins** (`joins_check.py`, a resting picture
+0.20): 0.68–2.14, except FC3 3.74 (its coins rain from its first frame shown: its own motion is 3.43) and FC5 1.71 (a
+kling clip, joined on its frame 1: no fade frames to skip). **Still stretches:** one of 2.0 s (46.60–48.63, the third
+barrier panel standing while "This is a root barrier." is said, under the label and the counter's jump); the rests
+after the failures are 0.7–1.7 s. `check_video.py` counts 50% of the seconds as moving: its threshold misses thin parts
+(the pipe, the props), and the stretches it calls still (5–9 s, 20–25 s, 38–42 s) are where the pipe, the three props and
+the roots move. **Sound:** −14.0 LUFS, true peak −1.8 dB; the bed 19 dB under the voice in the quietest moments
+(`BED_UNDER` 13: the pilot's short windows had read 20 dB at 8 because of their fades, and the whole video at 8 read 15);
+left out: failure 5's own sound (a voice-like noise), the net's (−37 dB) and the second panel's (−39 dB); the first two
+replaced by generated sounds. 65.27 s with the street card (the street: 16, 17, 18 and 19).
+
+**Spend: 134.33 of the 190.13 quote** (pictures 23.75 for 19 tries; narration 4.83; clips 102.00, of them 3.00 for the
+one re-render; sound 3.75); balance 201.81. **Files:** the final, the voice-only version and the clean master on
+Higgsfield (links in `19-post-copy.md`); covers in `19-covers/`; the street tile `street/19.jpg`; the post copy
+`19-post-copy.md`; job ids in `19-jobs.tsv`.

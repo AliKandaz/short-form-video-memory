@@ -386,6 +386,14 @@ C.update({
     "are the crows.", "Sound: a machine shaking, coins pouring onto steel, crows cawing in the distance.")),
 })
 
+# W1_1 try B (29 Nov): try A's pipe rose up out of the groundwater, which reads as growing; this one is driven down from above
+C["W1_1.B"] = ("F1", "S1_1", 2, JN(
+    "A long round grey steel well pipe is driven straight down into the ground at the front right corner of the lawn, like "
+    "a post: it comes down from above the lawn and slides downward, its lower end going down through the cut face of the "
+    "block, through the layers of earth, into the band of cyan groundwater, until only its top stands just above the grass. "
+    "It moves downward the whole time: it does not rise up from below.", ONE1, still(B1), SELF, CLOCK, STAYC, TAIL,
+    "Sound: a steel pipe driven down into earth with a deep scrape."))
+
 def jobs():
     J = {}
     try:
@@ -407,8 +415,9 @@ if __name__ == "__main__":
             refs = REFS[key] if key in REFS else REFS[k]
             if refs: prm["medias"] = [{"role": "image_references", "value": J[r]} for r in refs]
         else:
-            a, b, secs, prompt = C[k][:4]
-            model = C[k][4] if len(C[k]) > 4 else "wan2_7"; mids = C[k][5] if len(C[k]) > 5 else []
+            ck = key if key in C else k
+            a, b, secs, prompt = C[ck][:4]
+            model = C[ck][4] if len(C[ck]) > 4 else "wan2_7"; mids = C[ck][5] if len(C[ck]) > 5 else []
             medias = [{"role": "start_image", "value": J[a]}] + [{"role": "image_references", "value": J[m]} for m in mids]
             if b: medias.append({"role": "end_image", "value": J[b]})
             prm = {"model": model, "resolution": "720p", "aspect_ratio": "9:16", "duration": secs, "medias": medias,

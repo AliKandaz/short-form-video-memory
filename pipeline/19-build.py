@@ -124,8 +124,11 @@ def colour_fix(f, dl, dg):
 RATE, BASE = 0.006, 1.004               # BASE: 720x1276 x 1.5 is 6 px short of 1920
 FOCUS = (0.50, 0.45)                    # the foot of the crown, over the trunk: it stays where it is
 END_PUSH = None                         # (t0, t1, zoom at t1): the last shot pushes in on the lift (set in map_full)
+BREATHE_A, BREATHE_P = 0.05, 22.0       # 'breathe': in to 1.05 and back out over 22 s (at most 0.71% a second)
 def zoom(t, acts):
     for a0, a1, mode in acts:
+        if a0 <= t < a1 + 1e-6 and mode == 'breathe':
+            return 1 + BREATHE_A * (1 - np.cos(2 * np.pi * (t - a0) / BREATHE_P)) / 2
         if a0 <= t < a1 + 1e-6 and mode == 'push':
             z = 1 + RATE * (t - a0)
             if END_PUSH and t >= END_PUSH[0]:             # eased (smoothstep) from the running push to END_PUSH[2]
@@ -266,8 +269,9 @@ def ass_file(t0, t1, path, final=None):
     return fx
 
 # ---- sound ----
-BED_UNDER, FX_UNDER, TICK_OFF = 8.0, 11.0, -6.0     # dB under the voice by active RMS (measure the result): 19's bed is
-                                                      # quieter in its pauses than 18's; at 15 it sat 27 dB under the voice
+BED_UNDER, FX_UNDER, TICK_OFF = 13.0, 11.0, -6.0    # dB under the voice by active RMS (measure the result on the whole
+                                                      # video: the pilot's short windows read 27 dB at 15 and 20 at 8 because
+                                                      # of their fades; the whole video at 8 read 15 dB, the voice and bed alone)
 POST_GAIN, LIMIT = 0.0, 0.79
 MAXBOOST, QUIET, MUTE, FX_OFF = 3.0, -35.0, {'FC5'}, {}   # FC5: a recogniser hears a whole sentence in it (29 Nov 2026)
 SND_CUT = {}
@@ -307,7 +311,7 @@ def mix(segs, fx, t0, t1, out, voice_only=False, final=None, tail=0.0):
         fc.append(f"[1:a]aresample=48000,highpass=f=70,pan=stereo|c0=c0|c1=c0,atrim=0:{T:.3f},asetpts=PTS-STARTPTS,"
                   f"volume={g:.2f}dB,afade=t=in:d=0.3,afade=t=out:st={max(0, T - 0.5):.3f}:d=0.5[bed]"); parts.append('[bed]')
         n = 2; lv = {}
-        for x in segs:
+        for x in ([] if os.environ.get('NOFX') else segs):
             k, s0, s1, v0, v1 = x['k'], x['s0'], x['s1'], x['v0'], x['v1']
             if s1 - s0 < 0.05 or v1 <= t0 or v0 >= t1: continue
             if v0 < t0: s0 += (t0 - v0) * (s1 - s0) / (v1 - v0); v0 = t0
@@ -324,7 +328,7 @@ def mix(segs, fx, t0, t1, out, voice_only=False, final=None, tail=0.0):
                       f"afade=t=out:st={max(0, v1 - v0 - 0.06):.3f}:d=0.06,volume={g:.2f}dB,adelay={d}|{d}[c{n}]")
             parts.append(f'[c{n}]'); n += 1
         for k, (path, off) in SPARE.items():                 # a generated sound where a clip's own was left out
-            if not os.path.exists(path): continue
+            if not os.path.exists(path) or os.environ.get('NOFX'): continue
             sg = next((x for x in segs if x['k'] == k and x['s0'] <= off <= x['s1'] and x['s1'] > x['s0']), None)
             if sg is None: continue
             tv = sg['v0'] + (off - sg['s0']) * (sg['v1'] - sg['v0']) / (sg['s1'] - sg['s0'])
@@ -437,3 +441,167 @@ if MODE == 'pilot':
     print('fixes in loop 5:', [(l, round(a, 2), round(b, 2), add) for l, a, b, add in lab])
     print('clip sounds left out (active level, dB):', LEFT_OUT or 'none')
     print('loudness pilot (LUFS, true peak dBFS):', loudness('work/pilot.mp4'))
+
+# ---- the whole video (Step 9, 29 Nov 2026) ----
+def item2(k, at_, s0=None, to=None, speed=None, minstart=None, prehold=False):
+    x = dict(k=k, land=READ[k][0], settle=SETTLE.get(k, CHECK[k]['settle']), at=at_, to=lastf(k) if to is None else to)
+    if s0 is not None: x['s0'] = s0
+    if speed is not None: x['speed'] = speed
+    if minstart is not None: x['minstart'] = minstart
+    if prehold: x['prehold'] = True
+    return x
+CARD = 1.5
+INK_, YEL_ = (16, 26, 51), (255, 214, 46)
+STREET_BEFORE = [16, 17, 18]      # the build videos already on the street (pipeline/street/NN.jpg); 19 drops into lot 4
+def street_card(tile_png, out, built=3, lots=6):
+    """17-build.py's street card: every build so far as a tile, this one dropping into its lot."""
+    os.makedirs('work/street', exist_ok=True)
+    F1 = ImageFont.truetype('fonts/HBXCaption.ttf', 76); F2 = ImageFont.truetype('fonts/HBXCaption.ttf', 58)
+    cols = 3; tw, th, gap = 270, 480, 36; rows = -(-lots // cols)
+    gx = (W - cols * tw - (cols - 1) * gap) // 2; gy = 430
+    tile = Image.open(tile_png).convert('RGB').resize((tw, th), Image.LANCZOS)
+    prev = [Image.open(f'{HERE}/street/{n:02d}.jpg').convert('RGB').resize((tw, th), Image.LANCZOS) for n in STREET_BEFORE]
+    for i in range(round(CARD * FPS)):
+        t = i / FPS; im = Image.new('RGB', (W, H), INK_); d = ImageDraw.Draw(im)
+        for x in range(0, W, 90): d.line([(x, 0), (x, H)], fill=(22, 34, 64), width=1)
+        for y in range(0, H, 90): d.line([(0, y), (W, y)], fill=(22, 34, 64), width=1)
+        d.text((W // 2, 300), "OUR STREET", font=F1, fill=(255, 255, 255), anchor='mm')
+        for k in range(lots):
+            x0 = gx + (k % cols) * (tw + gap); y0 = gy + (k // cols) * (th + gap)
+            if k < len(prev):
+                im.paste(prev[k], (x0, y0)); d.rectangle([x0 - 4, y0 - 4, x0 + tw + 3, y0 + th + 3], outline=YEL_, width=5)
+            elif k == built - 1:
+                p = min(1.0, max(0.0, (t - 0.15) / 0.35)); e = 1 - (1 - p) ** 3
+                d.rectangle([x0, y0, x0 + tw, y0 + th], outline=(60, 78, 120), width=3)
+                if p > 0:
+                    yy = int(y0 - 90 * (1 - e)); im.paste(tile, (x0, yy)); d.rectangle([x0 - 4, yy - 4, x0 + tw + 3, yy + th + 3], outline=YEL_, width=6)
+            else:
+                for xx in range(x0, x0 + tw, 26):
+                    d.line([(xx, y0), (min(xx + 13, x0 + tw), y0)], fill=(90, 110, 160), width=3)
+                    d.line([(xx, y0 + th), (min(xx + 13, x0 + tw), y0 + th)], fill=(90, 110, 160), width=3)
+                for yy in range(y0, y0 + th, 26):
+                    d.line([(x0, yy), (x0, min(yy + 13, y0 + th))], fill=(90, 110, 160), width=3)
+                    d.line([(x0 + tw, yy), (x0 + tw, min(yy + 13, y0 + th))], fill=(90, 110, 160), width=3)
+                d.text((x0 + tw // 2, y0 + th // 2), "?", font=F1, fill=(60, 78, 120), anchor='mm')
+        d.text((W // 2, gy + rows * (th + gap) + 40), "WHAT DO WE BUILD NEXT?", font=F2, fill=YEL_, anchor='mm')
+        im.save(f'work/street/{i:03d}.png')
+    run(['-framerate', str(FPS), '-i', 'work/street/%03d.png', '-vf', 'fade=t=in:st=0:d=0.12,setsar=1', '-c:v', 'libx264',
+         '-crf', '16', '-pix_fmt', 'yuv420p', '-r', str(FPS), out])
+# The other clips, read on 29 Nov 2026 off strips and the motion inside each part's own box (work/boxmotion.py)
+READ.update({
+    'FC1':  (1.00, 'the gold coins turn copper from 0.3 s and are small dull pennies by 1.0 s; they darken to 2.3 s'),
+    'W1_1': (1.40, 'try B: the pipe appears above the lawn at 0.3 s and is driven straight down through the cut face into the '
+                   'water, in place at 1.4 s; still by 1.5 s (try A rose up out of the water)'),
+    'W1_2': (0.85, 'the pump falls from the top of the frame from 0.5 s and lands on the pipe at 0.85 s; still by 1.27 s'),
+    'W1_3': (0.30, 'the drip ring drops round the trunk at 0.15-0.3 s; then the pennies glow back into gold coins, 0.6-2.3 s'),
+    'FC2':  (1.40, 'the branch sways from 0.2 s, breaks at 0.6 s and lands at the fence foot at 1.4 s; still by 1.8 s'),
+    'W2_1': (0.60, 'the left prop tumbles in from the upper left from 0.4 s, lands at 0.6 s and stands still by 1.0 s'),
+    'W2_2': (0.70, 'the right prop drops straight down from 0.4 s and stands at 0.7 s; still by 1.23 s'),
+    'W2_3': (0.40, 'the back prop pops up behind the trunk at 0.13-0.4 s; still by 0.8 s'),
+    'FC3':  (1.00, 'coins rain from the top of the crown from 0.15 s, bounce over the lawn and smash the greenhouse roof by 1.0 s; '
+                   'the last coins roll to 2.4 s'),
+    'W3_1': (1.10, 'the shaker rolls in from the right edge at 0.45 s and clamps the trunk at 1.1 s; still by 1.5 s'),
+    'W3_2': (1.20, 'the tray rolls in from the left edge at 0.5 s and stops at the trunk at 1.2 s; still by 1.8 s'),
+    'W3_3': (0.60, 'the bin rolls in from the left at 0.33 s and stops at 0.6 s; still by 1.1 s'),
+    'W3_S': (0.90, 'the crown shivers from 0.2 s; coins pour onto the tray and into the bin, most by 0.9 s, the last by 2.6 s'),
+    'FC4':  (1.07, 'roots push under the footing from 0.2 s, the footing breaks and tilts by 0.7 s, the wall cracks at 1.0-1.07 s'),
+    'W4_1': (1.10, 'the black sheet drops into the cut face at 0.87 s and sits in place at 1.1 s; the roots round it still by 1.4 s'),
+    'W4_2': (0.60, 'the second panel flies in from the left at 0.2 s and lands upright at 0.6 s; still by 1.3 s'),
+    'W4_3': (0.70, 'the third panel tumbles in from the left edge at 0.13 s and lands upright at 0.7 s; still by 1.0 s'),
+    'LAST': (0.13, 'the shaker shakes; coins drop onto the tray; the crows circle outside the net to the end'),
+})
+SETTLE.update({'FC1': 2.30, 'W1_1': 1.50, 'W1_2': 1.27, 'W1_3': 2.30, 'FC2': 1.80, 'W2_1': 1.00, 'W2_2': 1.23, 'W2_3': 0.80,
+               'FC3': 2.40, 'W3_1': 1.50, 'W3_2': 1.80, 'W3_3': 1.10, 'W3_S': 2.60, 'FC4': 1.67, 'W4_1': 1.40, 'W4_2': 1.30,
+               'W4_3': 1.00, 'LAST': 2.97})
+WORD = {'FC1': 'but', 'W1_1': 'pipe', 'W1_2': 'pump', 'W1_3': 'ring', 'FC2': 'but', 'W2_1': 'prop', 'W2_2': 'prop',
+        'W2_3': 'third', 'FC3': 'but', 'W3_1': 'shaker', 'W3_2': 'frame', 'W3_3': 'bin', 'W3_S': 'tree', 'FC4': 'but',
+        'W4_1': 'sheet', 'W4_2': 'sheet', 'W4_3': 'third', 'FC5': 'crow', 'W5_1': 'pole', 'W5_2': 'net', 'W5_3': 'door',
+        'LAST': "that's"}
+def fail_at(k, but):
+    """A failure starts moving on its "But": its landing falls (land - s0) after it."""
+    return but - 0.05 + (READ[k][0] - minstart(k))
+def LOOPS(B):
+    nth = lambda w, n, after: [a for a, b, x in WORDS if a >= after - 1e-6 and norm(x) == w][n]
+    return [
+        [item2('FC1', fail_at('FC1', B[0]), prehold=True),           # after the kling hook: the switch in the rest
+         item2('W1_1', at('pipe', after=B[0])), item2('W1_2', at('pump', after=B[0])), item2('W1_3', at('ring', after=B[0]))],
+        [item2('FC2', fail_at('FC2', B[1])),
+         item2('W2_1', nth('prop', 0, B[1])), item2('W2_2', nth('prop', 1, B[1])), item2('W2_3', at('third', after=B[1]))],
+        [item2('FC3', fail_at('FC3', B[2])),
+         item2('W3_1', at('shaker', after=B[2])), item2('W3_2', at('frame', after=B[2])), item2('W3_3', at('bin', after=B[2])),
+         item2('W3_S', at('tree', after=at('bin', after=B[2])) + 0.17)],   # the shake under "This is a tree shaker." and its beat
+        [item2('FC4', fail_at('FC4', B[3])),
+         item2('W4_1', nth('sheet', 0, B[3])), item2('W4_2', nth('sheet', 1, B[3])), item2('W4_3', at('third', after=B[3]))],
+        [item2('FC5', at('crow', after=B[4]), prehold=True),           # after wan2_7's W4_3: the switch in the rest
+         item2('W5_1', at('pole', after=B[4]), prehold=True), item2('W5_2', at('net', after=B[4])),
+         item2('W5_3', at('door', after=B[4]))],
+    ]
+def map_full():
+    """One view all through: the hook, then each loop from its "But" (the failure on its word, each step on the word that
+    names it), the last shot from "That's" to the end."""
+    B = BUTS; END = WORDS[-1][1] + 0.30
+    T, rep = [], []
+    def stretch(items, t0, t1):
+        s, r = place2(items, t1)
+        first = items[0]; s0 = max(first.get('s0', minstart(first['k'])), minstart(first['k']))
+        if s[0]['v0'] > t0 + 1e-6: s = [seg(first['k'], s0, s0, t0, s[0]['v0'])] + s
+        for x in s: x['view'] = 'tree'
+        T.extend(s); rep.extend(r)
+    hook_end = lastf('HOOK')
+    T.append(dict(seg('HOOK', 0.0, hook_end, 0.0, hook_end), view='tree'))
+    L = LOOPS(B)
+    stretch(L[0], hook_end, B[1] - 0.02)
+    for i in (1, 2, 3):
+        stretch(L[i], B[i] - 0.02, B[i + 1] - 0.02)
+    C5 = at("that's", after=B[4])
+    stretch(L[4], B[4] - 0.02, C5 - 0.02)
+    stretch([item2('LAST', C5 + READ['LAST'][0])], C5 - 0.02, END)
+    acts = [(0.0, END + 1, 'breathe')]
+    return T, rep, acts, END, dict(final=at('the', after=C5))
+if MODE in ('full', 'full-map'):
+    segs, rep, acts, END, mk = map_full()
+    print('each clip (video time):  starts  lands   settled  next starts  beat on the finished step')
+    for k, v0, vl, vs, vn, beat in rep:
+        print(f'  {k:6s} {v0:6.2f}  {vl:6.2f}  {vs:6.2f}   {vn:6.2f}      {beat:+5.2f} s' + ('   << cuts in' if beat < STEP_BEAT - 0.01 else ''))
+    print('end', round(END, 2))
+    json.dump(dict(segs=segs, end=END, steps=[[k, vl, ''] for k, v0, vl, vs, vn, beat in rep]), open('work/full_map.json', 'w'), indent=0)
+if MODE == 'full':
+    rows = []
+    for k, v0, vl, vs, vn, beat in rep:                   # each step against the word it was placed on
+        if k not in WORD: continue
+        hits = [x for x in WORDS if norm(x[2]) == WORD[k]]; a_, b_, w_ = min(hits, key=lambda x: abs(x[0] - vl))
+        rows.append((k, round(vl, 2), w_.strip('.,?:'), round(a_, 2), round(vl - a_, 2), round(beat, 2)))
+    json.dump(dict(segs=segs, end=END, steps=[[r[0], r[1], r[2]] for r in rows], marks=mk), open('work/full_map.json', 'w'), indent=0)
+    if not (os.environ.get('REUSE') and os.path.exists('work/full_raw.mp4')): render(segs, 0.0, END, acts, 'work/full_raw.mp4')
+    fx = ass_file(0.0, END, 'work/full.ass', final=mk['final'])
+    run(['-sseof', '-0.1', '-i', 'work/full_raw.mp4', '-update', '1', '-frames:v', '1', 'work/last_clean.png'])
+    street_card('work/last_clean.png', 'work/card.mp4', built=len(STREET_BEFORE) + 1)
+    venc = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
+    run(['-i', 'work/full_raw.mp4', '-i', 'work/card.mp4', '-filter_complex',
+         '[0:v]ass=work/full.ass:fontsdir=fonts,setsar=1[a];[1:v]setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]', '-map', '[v]'] + venc +
+        ['work/full_burn_card.mp4'])
+    run(['-i', 'work/full_raw.mp4', '-i', 'work/card.mp4', '-filter_complex',
+         '[0:v]setsar=1[a];[1:v]setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]', '-map', '[v]'] + venc + ['work/full_clean_card.mp4'])
+    mix(segs, fx, 0.0, END, 'work/full_mix.wav', final=mk['final'], tail=CARD)
+    mix(segs, fx, 0.0, END, 'work/full_voice.wav', voice_only=True, tail=CARD)
+    aenc = ['-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest']
+    run(['-i', 'work/full_burn_card.mp4', '-i', 'work/full_mix.wav'] + aenc + ['work/19-final.mp4'])
+    run(['-i', 'work/full_burn_card.mp4', '-i', 'work/full_voice.wav'] + aenc + ['work/19-final-voiceonly.mp4'])
+    run(['-i', 'work/full_clean_card.mp4', '-i', 'work/full_mix.wav'] + aenc + ['work/19-final-clean.mp4'])
+    sheet('work/19-final.mp4', [(0.0, 'frame 0'), (0.5, ''), (1.0, ''), (2.0, '')], 'work/final_hook.jpg')
+    sheet('work/19-final.mp4', [(r[1] + 0.05, f'{r[0]}: "{r[2].upper()}"') for r in rows], 'work/final_steps.jpg', cols=6, tw=180, th=320)
+    print('each step against its word:'); [print(f'  {r[0]:6s} lands {r[1]:6.2f}  "{r[2]}" {r[3]:6.2f}  ({r[4]:+.2f} s)  beat after {r[5]:+.2f} s') for r in rows]
+    print('fixes:', [(l, round(a, 2), round(b, 2), add) for l, a, b, add in fx])
+    print('clip sounds left out (active level, dB):', LEFT_OUT or 'none')
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'work/19-final.mp4'],
+                               capture_output=True, text=True).stdout)
+    print(f'final {dur:.2f} s; loudness (LUFS, true peak dBFS):', loudness('work/19-final.mp4'))
+if MODE == 'covers':                                  # frames of the clean master for 19-thumbnail.py, and the street tile
+    os.makedirs('frames', exist_ok=True)
+    for name, t in (('start', 0.20), ('tree', 3.10), ('crows', 49.85), ('finished', 63.40)):
+        run(['-ss', f'{t:.2f}', '-i', 'work/19-final-clean.mp4', '-frames:v', '1', f'frames/{name}.png'])
+    run(['-i', 'work/last_clean.png', '-q:v', '3', f'{HERE}/street/19.jpg'])
+    subprocess.run([sys.executable, f'{HERE}/19-thumbnail.py'], check=True)
+if MODE == 'bedtest':                                 # NOFX=1: the voice and the bed only, to read the bed's level alone
+    segs, rep, acts, END, mk = map_full()
+    mix(segs, [], 0.0, END, 'work/bedtest.wav')

@@ -98,7 +98,7 @@ checkpoints and not one by one (2). The first five ideas (3) were chosen by the 
 11. **The dog is not in every video** (the user, 24 Nov 2026): a video has no dog unless the user says yes to him for that
     video (4.5).
 
-**Status on 26 Nov 2026 (read this first; each bullet carries its own date):**
+**Status on 29 Nov 2026 (read this first; each bullet carries its own date):**
 - **The style stands, and was tightened on 25 Nov 2026** after the user's review of video 17 (1.10): its steps ran into
   each other, and one term made no sense by ear. What video 17 did settle: a tester that stays the same animal (30
   pictures, 27 clips), failure clips, steps in the cut ground, water changing in a clip, a cut to a closer view, and the
@@ -122,21 +122,30 @@ checkpoints and not one by one (2). The first five ideas (3) were chosen by the 
   the frame wide; the user said "approve" after seeing frame 0. The script, the bill, the step sheet and the log are
   `pipeline/18-script.txt`, `18-bill.md` and `18-beat-sheet.md`; the pictures' prompts and job ids `18-prompts.py` and
   `18-jobs.tsv`; the layouts `18-stage.py`; the edit `18-build.py`.
+- **Video 19** (the user's own idea, "How to Grow a Functioning Money Tree in Your Yard") **was finished on 29 Nov 2026:**
+  65.27 s with the street card, **134.33 credits of a 190.13 quote** (19 picture tries 23.75, one narration take 4.83,
+  24 clips 102.00 with one re-render, sound 3.75), the bill $121,134; not posted. All four gates were approved by the user
+  on 29 Nov. The tester is a make-believe tree of gold coins; every fix is real (a water well, tree props, a tree shaker,
+  a root barrier, bird netting). The hook is a 3 s `kling4_0` clip through three growth keyframes and failure 5 a kling
+  clip through one; the poles, the net, the door and the crows outside the net were drawn on this machine (7.1). Its post
+  copy is `pipeline/19-post-copy.md`, its covers `pipeline/19-covers/`, the log of every step `pipeline/19-beat-sheet.md`,
+  the links in 9.2.
 - **The dog** is no longer in every video (25 Nov 2026; 4.5).
 - **The ideas** (23 Nov 2026): five, B11–B15 (2.3, 3), chosen by the user. B12 is made (video 17); B11, B13, B14 and B15
   are left.
 - **Six more ideas** (25 Nov 2026): B16–B21 (2.3, 3.3), asked for as "construction, infrastructure, blue collar work"
   ideas and added by the user beside the first five: a street that stops speeding cars, a house in one day, a car factory
   in the garage, a train that stops at your house, a ship launched from the back yard and a 2,000-foot TV tower. B20 is
-  made (video 18); nine ideas are left (B11, B13–B19, B21), and of the six my pick for the next is B16, then B17. What the check found already built in that theme is in 3.4.
+  made (video 18); nine ideas are left (B11, B13–B19, B21), and of the six my pick for the next is B16, then B17. Video
+  19 (29 Nov 2026) was the user's own idea, not one of these. What the check found already built in that theme is in 3.4.
 - **Video 16** (the old idea B3, "How to Turn Your House Into a Christmas Light Show"), finished on 22 Nov 2026 in the
   earlier way of animating (68.1 s, 197.99 credits; the user didn't like it, above), **was posted by the user on 22 Nov
   2026**: on TikTok at 17:00 UTC, and on YouTube the same day. 309 views on TikTok and 8 on YouTube at about 33 h (read 24
   Nov 2026, 01:55 UTC); the 72 h read is due after 17:00 UTC on 25 Nov.
 - **The narrator is locked: Harrison** (22 Nov 2026), a Higgsfield preset voice (5).
-- **Higgsfield: 336.14 credits** on 26 Nov 2026 (`balance`): one video at the cap before the Ultra plan renews (3,000 a
-  month since 11 Nov 2026; check the date). ElevenLabs has 34 credits left and is no longer needed (6.0).
-- **Finished and not posted:** videos 17 and 18, and style 2's s2-01 (`pipeline/s2-01-post-copy.md`), each on a day of its own.
+- **Higgsfield: 201.81 credits** on 29 Nov 2026 (`balance`): one video at the cap before the Ultra plan renews (about 11 Dec
+  2026; 3,000 a month since 11 Nov 2026; check the date). ElevenLabs has 34 credits left and is no longer needed (6.0).
+- **Finished and not posted:** videos 17, 18 and 19, and style 2's s2-01 (`pipeline/s2-01-post-copy.md`), each on a day of its own.
 - **Owed by the user, the in-app checks** (asked 21 Nov 2026): YouTube Studio → Content → the Restrictions column, and
   youtube.com/features (strikes); TikTok → Settings and privacy → Account → Account status. A fresh YouTube channel for the
   build videos only if the old one is in good standing, never to get around a strike.
@@ -1701,6 +1710,21 @@ copies of the memory.
   enlarged paste-up, which kept the boat's size to 4 px). Check a small object's size between a picture and the next.
 - **What hangs or is held must touch what holds it** in both pictures: S5_3's slings hung loose, their tops short of the
   beam, and the clip made their tops vanish.
+- **Draw what a render can't place, or can't be taken back from** (video 19, 29 Nov 2026). The net's poles came back short
+  and mid-lawn (S5_1R), and a see-through net taken from a render would bring the render's tree and coins with it. Drawn
+  here instead (`19-stage.py`): poles in the render's own black (the front two leaving the top of the frame, the back two
+  only where the crown doesn't hide them); a diamond mesh of thin strands (9 px pitch, 70% dark) with a finer, fainter one
+  where the far faces show against the sky, the house and the fence, ropes on the roof edges and hems on the grass; a door
+  frame; crows reused from a render as sprites. At phone size the net reads as a net, and `wan2_7` dropped it as one dark
+  sheet that settled into the drawn mesh.
+- **Coins off a tree, by cloning leaves** (`pluck`): each coin filled from the nearby patch with no coin and no open sky that
+  best matches the ring round it. Clean at 2x; the coins at the crown's edge against the sky are left.
+- **A take-back box catches whatever the render drew inside it.** F4's wall-crack box took a plank and a patch of yellower
+  grass; a coin take from a box left dark rims on the grass beside the tray; a pasted tray carried a thin rim line that
+  later cut two barrier panels; panels taken by colour had holes where they caught light. Keep a box to the part, take a
+  heap only inside its container (and the band above it), cut a mask where the body's columns end, fill a flat panel to
+  its outline, and look at every take at 2x before the next stage is built on it: four were found and redone just before
+  Gate C.
 
 ### 7.2 Clips (wan2_7 and kling4_0)
 - **`wan2_7` starts and ends on its pictures** (under 0.15 px in the test, 0 px on s2-01), **does its step in the first
@@ -1751,6 +1775,15 @@ copies of the memory.
 - **Video 18's other 19 clips** (26 Nov 2026): 16 usable on the first render; the three of loop 5's end were not (7.1). Some
   steps start late in their clip (the boat onto its cradle at 0.9 s, the blocks at 0.55–0.8 s): the edit skips the still
   opening (`s0`), so the step still lands on its word with no rest before it.
+- **`kling4_0` with keyframes grows a tree in 3 s** (video 19's hook: S0 through K1, K2 and K3 to H, 7.50): its frame 0 is
+  its start picture (no fade frames: start it there), 24 frames a second, 724x1284. Through one keyframe (F5m) it flew a
+  flock of crows in, landed them on the crown and took them off again.
+- **`kling4_0`'s own sound can carry a voice:** a recogniser heard a whole sentence in failure 5's. A generated sound
+  (`mirelo`, 0.75 for 3 s) stood in for it.
+- **`wan2_7` can bring a part in from the wrong side:** the well pipe rose up out of the groundwater (try A), which reads as
+  growing; "It moves downward the whole time: it does not rise up from below" drove it down from above the lawn (try B).
+  Parts told to "drop out of the sky" also tumbled in from the upper left, popped up behind the trunk or flew in from the
+  left edge: each read as a solid part arriving. Video 19: 23 of 24 clips usable at the first render.
 - **A start-only clip drifts on:** the last shot, started from the finished picture with nothing to end on, lifted the
   sailboat on up through the hoist. One 5 s clip with both pictures did the lift and then held the boat hanging for 2.7 s;
   only its last second sank back toward the end picture, and the edit stops before it. A last shot can be the tail of the
@@ -1813,6 +1846,11 @@ copies of the memory.
   1.25x from that frame (W1_4: on "hull", 0.21 s after the cradle settled).
 - **A part that creeps from frame 1** (FC2's cradle) is 6 px on by frame 4: join it on frame 1 with a plain three-frame
   mix (`PLAIN_JOIN`), which blurs a slow creep; the motion mask would snap it.
+- **Switch between two renderings where nothing moves** (video 19, 29 Nov 2026): from a kling clip's last frame to a wan2_7
+  clip of the same picture, the switch measured 3.06 under the poles' fall; with the rest before it showing the next
+  clip's first frame (`prehold` in `19-build.py`), it fell in the still moment and measured 2.06.
+- **One view all through: let the push-in breathe** (in to 1.05 and back out over 22 s, at most 0.71% a second; `zoom`
+  mode 'breathe'): never a push that runs a whole video, never a snap back. Read each clip's frame rate (kling 24, wan 30).
 - **A small part can be slowed** with nearest frames (the mower at 0.83× and 0.5×) and nothing shows; a big moving part never.
 - **A whip does not hide a jump inside a view.** Video 17's (the frame flies off to the left, blurred along the move) was
   0.3 s of smear at 46.0 s, and the user saw mush. Fix the picture (7.1); between two different views, cut on the word.
@@ -1859,6 +1897,11 @@ copies of the memory.
 - **The mix of video 17 measured:** −14.0 LUFS, true peak −2.0 dB, the bed 19 dB under the voice in the quietest
   moments, with `BED_UNDER` 15, `FX_UNDER` 11, `POST_GAIN` 0.0 and `LIMIT` 0.79: the full mix with the clips' own sounds
   came out 0.6 dB louder than video 16's (`POST_GAIN` 0.6 gave −13.4 LUFS), so measure each video's mix.
+- **Measure the bed on the whole video, not the pilot** (video 19): the pilot's short windows read 27 dB under the voice at
+  `BED_UNDER` 15 and 20 at 8, because of their fades; the whole video at 8 read 15 (the voice and the bed alone: `NOFX=1
+  19-build.py bedtest`), and 13 gave 19.
+- **A step beat goes where the take pauses**, and the next word starts after it: Whisper stretched "and" back over an
+  inserted silence, so `19-narr.py` starts a word where an inserted silence ends (else its caption shows in the pause).
 - **A clip's own sound can be a steady roar:** W5_1's two piers came with a sound near full scale from 0.5 to 2.0 s, not
   one impact. Cut it down to its impact (`SND_CUT` in `18-build.py`) rather than lower the whole clip.
 - **Setting every clip's own sound to one level was wrong** (video 17, 1.10): it turned three nearly silent clips up
@@ -2011,10 +2054,16 @@ copies of the memory.
 | 16 | How to Turn Your House Into a Christmas Light Show (B3 of the old list) | 21–22 Nov | cutaway build at dusk, Harrison's voice, 68.1 s | 197.99 (quoted 199.81) | yes, but thin; first "But" at 3.73 s; bill $2,107 | posted 22 Nov, 17:00 UTC; 309 at 33 h | posted 22 Nov; 8 at about 33 h |
 | 17 | How to Keep a T-Rex in Your Back Yard (B12) | 23–24 Nov | cutaway build-steps, Harrison's voice, 64.7 s; reviewed by the user on 24 Nov (1.10), not redone | 169.58 (quoted 188.40) | yes: the pickets ring up from 0.13 s, half the ring is up by 1 s and all of it by 1.9 s, then nothing moves until 3.7 s; first "But" at 4.09 s; bill $179,571 | not posted | not posted |
 | 18 | How to Launch a Ship From Your Back Yard (B20) | 25–26 Nov | cutaway build-steps, the rules of 25 Nov, Harrison's voice, 71.3 s with the card | 166.29 (quoted 190.66) | yes: the pickup strains from frame 0, earth flies by 1 s, it slews nose-up by 2 s; first "But" at 3.47 s; the rope parts on "inch" (4.5 s); bill $397,150 | not posted | not posted |
+| 19 | How to Grow a Functioning Money Tree in Your Yard (the user's own idea) | 29 Nov | cutaway build-steps, the rules of 25 Nov, Harrison's voice, 65.3 s with the card | 134.33 (quoted 190.13) | yes: the can pours and the coin drops in from frame 0, the can lifts away by 0.5 s, a young tree by 1 s, the full tree by 2 s, its gold coins on "money tree"; first "But" at 3.30 s; bill $121,134 | not posted | not posted |
 
 - **Posted on TikTok:** video 13 on 19 Nov at 23:04 UTC, video 14 on 20 Nov at 20:00 UTC, video 15 on 21 Nov at 01:45 UTC
   (5 h 45 min after video 14), video 16 on 22 Nov at 17:00 UTC (by the user, about noon US Eastern). Build videos are logged
   here from video 17, with the bill's total and each read at 24 h and 72 h.
+- **Video 19's files** (Higgsfield storage, `https://d2ol7oe51mr4n9.cloudfront.net/user_3F8W7HJSSs1Z3chuyNCs9igUdIk/<id>.mp4`;
+  give the links to the user; 12 Mbit/s copies): final `06ea5e53-5b26-4d56-86b4-6cc9aea21c63`; voice-only
+  `01bb6ea3-5231-4c0d-b7a9-62e0f966a5de`; clean master `81568daa-21c3-41a7-ad10-36de5c77f774`; Higgsfield folder
+  `0b09d212-7f54-4100-9a4f-755df4dff15c`; job ids in `pipeline/19-jobs.tsv`; covers in `pipeline/19-covers/`; street tile
+  `pipeline/street/19.jpg` (the street now shows 16 to 19).
 - **Video 18's files** (Higgsfield storage, `https://d2ol7oe51mr4n9.cloudfront.net/user_3F8W7HJSSs1Z3chuyNCs9igUdIk/<id>.mp4`;
   give the links to the user; 12 Mbit/s copies of the 24 Mbit/s masters): final `c30cbdda-b1f7-4682-8a32-b0674f61448d`;
   voice-only `4bd904bd-c230-417a-921c-df28d3f32249`; clean master `975114f6-5742-487f-ab39-070c0fe52428`; Higgsfield
@@ -2349,6 +2398,9 @@ commit `1174f29`. If one comes back, rewrite its opening to Rule 0 first: frame 
   shown at Gate D; the join's mix masked by the incoming clip's motion (7.4). Gate D approved; the other 19 clips (16
   usable at once), loop 5's end rebuilt and two clips re-rendered, the edit rendered three times (two joins fixed, the
   rope moved onto "inch", a push-in on the lift); **video 18 finished: 71.3 s, 166.29 credits**; not posted.
+- **29 Nov:** the user's own idea, a money tree, made as video 19 with the paste-in prompt of 25 Nov: all four gates approved
+  the same day (the quote 190.13); 28 pictures from 19 tries, the poles, the net and the door drawn here; 24 clips (23
+  usable at once); **video 19 finished: 65.3 s, 134.33 credits**; not posted.
 - **Paste-in prompts before this one:** 11/11/26 (`f8bf298`), 15/11/26 (`db03adc`), 15/11/26 v2 (`309d785`), 18/11/26
   (`1174f29`), 18/11/26 v2 (`a9abd35`), 21/11/26 with its update of 22/11/26 (`549e291`, and the archive), 22/11/26
   (`afc98b6`).
