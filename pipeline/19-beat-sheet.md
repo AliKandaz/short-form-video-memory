@@ -2,9 +2,11 @@
 
 The user's own idea, given in the kickoff prompt of 11.1 on 29 Nov 2026 ("IDEA: how to grow a functioning money tree in
 your yard"; sound: bed and effects; dog: no). It is not one of B11–B21. Written to the step rules of 25 Nov 2026 (4.3).
-**Gate A shown on 29 Nov 2026; waiting for the user's approval.** The script is `19-script.txt` (213 spoken words, ~69.4 s
+**Gate A approved by the user on 29 Nov 2026** ("approve": the title, the script, the loops and the bill as below, with
+the make-believe coin tree and Zack D. Films' video weighed). The script is `19-script.txt` (213 spoken words, ~69.4 s
 with the street card); the bill is `19-bill.md` ($121,134, spoken "about a hundred and twenty thousand dollars").
-Balance at the start: 336.14 Higgsfield credits (Ultra; the plan renews about 11 Dec 2026). Nothing spent.
+Balance at the start: 336.14 Higgsfield credits (Ultra; the plan renews about 11 Dec 2026). **Gate B shown on 29 Nov
+2026** (the quote of 190.13); nothing spent.
 
 ## Gate A
 
@@ -111,3 +113,124 @@ loops 1 and 3 as clips of their own (the pennies turning gold, the shake); the l
 - The coins turning to pennies and back, read from the view (color and size).
 - A flock of crows that reads, and a net that drops as one part rather than spreading.
 - "Tree props", "water well" and "bird netting" by ear (the narration check, and the user at Gate C).
+
+## Step 2: the step sheet (29 Nov 2026; free)
+
+### The set, in % of the frame (the tree view; 1080 × 1920; the set key decides, and the plan is fitted to it: 7.1)
+- **0–24% down:** open blue sky round the top of the crown. **The back of a one-storey house** fills the left edge, 0–16%
+  across, from its roof (14% down) to the lawn (60%).
+- **The fence:** wooden, along the back of the lawn, 16–100% across, 44–52% down, behind the trunk.
+- **The greenhouse:** small, glass, at the right edge, 82–100% across, 40–58% down.
+- **The lawn:** 50–64% down, seen at a low angle; its front edge runs straight across 64% down.
+- **The cut face:** 64–88% down: dark topsoil over brown layers; the house's concrete footing at the left (0–16% across,
+  64–72% down); a band of translucent cyan groundwater at 83–88%. **88–100%:** plain pale ground (the caption, at 75%,
+  sits on the cut face).
+- **The tree** (from H on): the trunk 46–54% across, 38–61% down; the crown 18–82% across, 6–44% down; the roots through
+  the cut face under it, 64–82% down. **S0's hole:** 50% across, 60% down; **the can** (S0 only): 56–70% across, 46–56%
+  down, tipped and pouring.
+- **The well:** the pipe at the front-right corner, 89% across, from the lawn's edge (64%) down to the water band (85%);
+  the pump on top, 86–92% across, 58–64% down. **The drip ring:** an ellipse on the lawn round the trunk, 40–60% across,
+  59–62% down, its hose running to the pump.
+- **The props:** under the left limb at 26% across, the right limb at 76%, the back limb at 60%, their feet set back on the
+  lawn (50–53% down), clear of the machines' path.
+- **The shaker:** in from the right edge, its body 56–80% across, 52–63% down, its clamp on the trunk. **The catching
+  frame:** in from the left, 28–47% across, 54–63% down, meeting the shaker's under the crown. **The bin:** behind the
+  frame, 30–42% across, 49–55% down.
+- **The root barrier:** an arc of three black panels between the tree and the house, 16–24% across: the first at the front
+  edge, whose section shows in the cut face down to 80%; the second and third behind it toward the fence.
+- **The netting:** four poles at the lawn's corners (front: 6% and 96% across, 64% down; back: 14% and 90% across, 46%
+  down), rising to 4% down; the net over their tops and down the sides to the lawn; the door in the front face, 44–56%
+  across.
+- **The crows** (F5m, S5_3, S5_L only): a dozen black crows.
+
+### The views
+- **The tree view** (above) for every clip: lower than the usual stage view, at about the height of the lowest branches
+  and looking slightly down (5 Rule 2 allows it where the build goes up: B11, B21).
+- **No closer view is planned.** If Gate C shows the roots or the footing too small in the cut face, a crop of the tree
+  view is made on this machine (free) or rendered once from the reserve (7.1: crop, render, check the framing).
+
+### The pictures (30; `seedream_v5_pro`, each an edit of the one before unless said; laid out on this machine where a
+step must keep its size and place, and only the step taken from a render: `18-stage.py`, 7.1)
+| # | Picture | What it adds to the one before |
+|---|---|---|
+| 1 | KEY_SET | the set key in the tree view: the house, the fence, the greenhouse, an empty lawn, the cut face with the footing and the water band; no tree |
+| 2 | KEY_TREE | the tester's key: the money tree alone on plain ground, plain gold coins hanging like fruit |
+| 3 | S0 | a small fresh hole in the middle of the lawn, a golden coin just above it, a watering can tipped and pouring |
+| 4–6 | K1 · K2 · K3 | the hook's keyframes: a sapling a third of the frame tall, its first roots in the cut face · a young tree two-thirds grown · the full tree in leaf, no coins yet |
+| 7 | H | the full tree hung with gold coins, its roots spread through the cut face; the can gone |
+| 8 | F1 | the coins small and copper, the leaves drooping |
+| 9–11 | S1_1 … S1_3 | the pipe down to the water · the pump on top · the drip ring round the trunk, the coins gold again and the leaves up |
+| 12 | F2 | a side branch fallen across the back fence, one panel flat; a gap in the crown |
+| 13–15 | S2_1 … S2_3 | the left prop · the right prop · the back prop, the limbs resting on the props under a fuller crop |
+| 16 | F3 | coins strewn over the lawn, the greenhouse roof broken |
+| 17–19 | S3_1 … S3_3 | the shaker clamped to the trunk · the catching frame · the bin |
+| 20 | S3_S | coins on the frames and heaped in the bin, the crown lighter |
+| 21 | F4 | roots under the house's footing in the cut face; a crack up the back wall |
+| 22–24 | S4_1 … S4_3 | the first panel, its section in the cut face · the second · the third, the roots turned down at the first |
+| 25 | F5m | failure 5's middle keyframe: a dozen crows all over the crown, pecking |
+| 26 | F5 | no crows; gaps in the crown where coins were taken |
+| 27–29 | S5_1 … S5_3 | the four poles · the net over them · the door, crows veering off outside the net |
+| 30 | S5_L | the last shot's end: the bin fuller, the crows circling outside |
+
+### The clips (23: 21 on `wan2_7`, 720p, from one picture to the next; two on `kling4_0` with middle keyframes)
+Every prompt says "No people. No animals." except FC5, W5_3 and LAST: "The only animals are the crows." The words are the
+script's; "lands" is the landing word; the seconds are estimates at 3.3 words a second.
+
+| Clip | s | The words it covers (est. s) | From → to | The one part and its one move | The tester | Label · counter | Sound: |
+|---|---|---|---|---|---|---|---|
+| HOOK | 5 (`kling4_0`; plays at 1.25×: 4.0) | the premise (3.9) | S0 → K1 → K2 → K3 → H | the coin drops into the hole as the can pours and drifts off; a shoot bursts up and grows through the three keyframes into a full tree; gold coins swell out along its branches last | it is the part | $1 | a coin dropping into soil, water pouring, a rush of rustling leaves |
+| FC1 | 3 | "But the hot summer sun shrivels its coins into pennies." (3.0) | H → F1 | the gold coins shrink and darken into small copper pennies; the leaves droop | it fails | | a dry metallic crinkle, leaves rustling |
+| W1_1 | 2 | "So you sink a deep steel pipe" (2.1), lands "pipe" | F1 → S1_1 | a long steel pipe slides straight down into the ground at the front-right corner; the cut face shows it reach the water | stands still | | a steel pipe sliding down into earth with a deep scrape |
+| W1_2 | 2 | "on top you bolt a pump" (1.8), lands "pump" | S1_1 → S1_2 | a squat pump drops onto the pipe's top | stands still | | a heavy pump landing on a steel pipe with a clunk |
+| W1_3 | 3 | "and round the trunk you lay a drip ring" (2.7), lands "ring"; "This is a water well." (1.5) | S1_2 → S1_3 | a black drip ring drops flat round the trunk, its hose to the pump; then the pennies swell back into gold and the leaves lift | it recovers | WATER WELL · $7,876 | a rubber hose landing on grass, then water trickling |
+| FC2 | 3 | "But all that gold snaps a branch onto the fence." (3.0) | S1_3 → F2 | a side branch heavy with coins cracks at its base and drops onto the back fence, flattening a panel | it fails | | a branch cracking, a fence panel crashing flat |
+| W2_1 | 2 | "So under the left limb you stand a steel prop" (3.0), lands "prop" | F2 → S2_1 | a steel prop with a forked top swings up from the lawn and locks under the left limb | stands still | | a steel post swinging up and locking with a clank |
+| W2_2 | 2 | "under the right limb a second prop" (2.1), lands "prop" | S2_1 → S2_2 | a second prop swings up under the right limb | stands still | | as W2_1 |
+| W2_3 | 3 | "and under the back limb a third" (2.1), lands "third"; "These are tree props." (1.2) | S2_2 → S2_3 | a third prop swings up under the back limb; then the limbs, heavy with a new crop, settle onto the props | it settles | TREE PROPS · $8,485 | a steel post locking, a low creak of wood |
+| FC3 | 3 | "But ripe, they drop like hail and smash the greenhouse." (3.0) | S2_3 → F3 | ripe coins rain from the crown; a dozen hit the greenhouse roof and its panes shatter | it fails | | coins raining onto grass, glass shattering |
+| W3_1 | 3 | "So up to the trunk you roll a yellow shaker" (3.0), lands "shaker" | F3 → S3_1 | a yellow self-propelled shaker rolls in from the right edge and stops with its clamp shut on the trunk | stands still | | a diesel machine rolling on grass, a clamp closing with a thud |
+| W3_2 | 3 | "from the other side a catching frame" (2.1), lands "frame" | S3_1 → S3_2 | a low sloped catching frame on wheels rolls in from the left and stops against the shaker's | stands still | | a frame rolling on rubber wheels, steel meeting steel |
+| W3_3 | 2 | "and behind it a steel bin" (1.8), lands "bin" | S3_2 → S3_3 | a steel bin on wheels rolls in behind the catching frame and stops | stands still | | a steel bin rolling to a stop with a clank |
+| W3_S | 3 | "This is a tree shaker." (1.5) and the beat | S3_3 → S3_S | the shaker shakes the trunk: coins rain onto the frames and roll into the bin | it is shaken | TREE SHAKER · $117,485 | a machine shaking hard, coins pouring onto steel |
+| FC4 | 3 | "But its roots creep under the house, and the wall cracks." (3.3) | S3_S → F4 | in the cut face roots push under the house's footing; a crack zigzags up the back wall | it fails | | a deep creak of roots, plaster cracking |
+| W4_1 | 2 | "So along the house you sink a plastic sheet" (2.7), lands "sheet" | F4 → S4_1 | a tall black plastic panel sinks straight down into the ground between the tree and the house at the front edge; the cut face shows it | stands still | | a stiff plastic sheet sliding into soil with a thump |
+| W4_2 | 2 | "just behind it a second sheet" (1.8), lands "sheet" | S4_1 → S4_2 | a second panel sinks in just behind it | stands still | | as W4_1 |
+| W4_3 | 3 | "and behind that one a third" (1.8), lands "third"; "This is a root barrier." (1.5) | S4_2 → S4_3 | a third panel sinks in behind that; then in the cut face the roots reach the first panel and turn down | it is stopped | ROOT BARRIER · $118,585 | a plastic sheet sliding into soil, a soft creak of roots |
+| FC5 | 3 (`kling4_0`) | "But now every crow in town is after your coins." (3.0) | S4_3 → F5m → F5 | a flock of crows sweeps down onto the crown, pecks coins loose and flies off with them out of the top of the frame | it is robbed | | crows cawing, wings flapping, coins dropping |
+| W5_1 | 3 | "So at each corner you plant a tall pole" (2.7), lands "pole" | F5 → S5_1 | four tall steel poles drop out of the sky at the lawn's four corners and sink in, all at the same moment | stands still | | four steel poles thudding into the ground together |
+| W5_2 | 3 | "over their tops you drop a net" (2.1), lands "net" | S5_1 → S5_2 | a fine black net drops onto the four poles' tops and falls to the lawn on all sides | stands still | | a large net dropping with a soft whoosh |
+| W5_3 | 3 | "and in front you hang a door" (2.1), lands "door"; "This is bird netting." (1.2) | S5_2 → S5_3 | a framed mesh door swings into the front of the net and clicks shut; then crows dive at the net and veer away | crows bounce off | BIRD NETTING · $121,134 | a mesh door clicking shut, wings beating against netting |
+| LAST | 3 | "That's your money tree. The bill: about a hundred and twenty thousand dollars." (3.9) | S5_3 → S5_L | the shaker shakes again: coins pour into the bin; crows circle outside the net | it is shaken | the total grows | a machine shaking, coins pouring into a bin, distant crows |
+
+**Where the narration will have to wait** (step beats, 6.2 Step 6; settled from the clips at Step 8): after "shaker" and
+"frame" (machines that travel: their 3 s clips settle at about 2.2 s, against 2.1 s and 1.8 s to the next landing), after
+"pole" (four pieces) and after "net", each by up to 0.6 s; and **a beat of about 1 s after "This is a tree shaker."**,
+where the shake plays under its own sound and the label. That makes the video about 71 to 72 s. If it runs long at Gate
+D, the shake is cut to 2 s.
+
+**The bed and the effects:** a 10 s bed (`mirelo_text_to_audio`: a quiet back yard on a summer day, a light breeze in
+leaves, distant birdsong, no music, no voices); two 3 s spares (coins pouring onto steel; glass panes breaking) in case a
+clip's own sound is left out; the tick and the till are video 17's (`TICK17`, `TILL17` in `18-jobs.tsv`; no credits).
+
+**The pilot (Gate D):** the hook and loop 5 (FC5, W5_1–W5_3): the four poles in pieces, the net dropping in place and the
+crows coming and going are the hardest steps (6.2 Step 7). 33.50 credits of the clips.
+
+## Step 3: the quote (Gate B; priced on 29 Nov 2026)
+Priced on the day with `estimate_image_cost`, `estimate_video_cost` and `estimate_audio_cost`: `seedream_v5_pro` 1k 1.25 a
+picture; `wan2_7` 720p 3.00 for 2 s, 4.50 for 3 s; `kling4_0` 720p 12.50 for 5 s, 7.50 for 3 s; `elevenlabs_v4` with
+Harrison 4.83 for the whole script (1,045 characters, one `dialogue` turn); `mirelo_text_to_audio` 2.50 for 10 s, 0.25 a
+second.
+
+| Item | Plan | Credits |
+|---|---|---|
+| Clips (`wan2_7`, 720p) | 56 s in 21 clips: four failures of 3 s; 15 build steps (seven of 2 s, eight of 3 s: 38 s); the shake 3 s; the last shot 3 s | 84.00 |
+| Clips (`kling4_0`, 720p) | the hook, 5 s through three growth keyframes (plays at 1.25×, 4.0 s); failure 5, 3 s through one keyframe (the crows come and go) | 20.00 |
+| Pictures (`seedream_v5_pro`, 1k) | 30 pictures, with up to 42 tries | 52.50 |
+| Narration (`elevenlabs_v4`, Harrison) | one take of the whole script | 4.83 |
+| Sound (`mirelo_text_to_audio`) | a 10 s bed and two 3 s spares; the tick and the till reused; the steps' sounds come with their clips | 4.00 |
+| Base | | 165.33 |
+| Reserve (15%) | a second narration take, three or four clip re-renders, more picture retries, a closer view of the cut face if Gate C needs one | 24.80 |
+| **Quote** | | **190.13** |
+
+Balance 336.14; after the quote 146.01 if the reserve is used, 170.81 if it is not. Before Gate C the spend is the pictures
+and the narration only (57.33 at most without the reserve); the clips wait for Gate C, and all but the pilot for Gate D.
