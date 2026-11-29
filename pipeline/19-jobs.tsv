@@ -1,0 +1,15 @@
+# Video 19 (the money tree): Higgsfield job ids. Gate B approved 29 Nov 2026 (quote 190.13).
+# Higgsfield folder 0b09d212-7f54-4100-9a4f-755df4dff15c
+key	job id	note
+TICK17	056c458c-741d-4b07-a082-3ccedcadc5d6	video 17's tick, reused (no credits)
+TILL17	9d6c9ff8-c5ea-4f1d-b081-6af8bbf7f0d9	video 17's till, reused (no credits)
+K0	2c60b7f8-b59c-40db-b649-913124087043	submitted (try A): the set key in the tree view
+KT	ded6a031-5854-427e-8856-ce1ab7cb6f70	submitted (try A): the money tree key, alone on plain ground, 3:4
+NARR_A	17a2dd93-fdbd-4ccd-93f5-10778df1c328	narration take A (elevenlabs_v4, Harrison, one turn, 4.83)
+K0.B	3b74d13d-c992-4754-8b71-47ea785624a2	submitted (try B): the set key, square to the block, the fence the whole width
+H	750db09f-c463-4332-9f99-bfd68d313921	submitted (try A): the money tree in the yard, refs K0.B and KT
+PLATE	3d626ff8-6008-4b56-badb-27eebb1fa648	upload: K0.B moved (-0.15,+1.77 px) and toned onto H, no tree (19-stage.py plate)
+H.A	750db09f-c463-4332-9f99-bfd68d313921	H try A accepted as H
+S0.R	551d58cd-7274-4c65-b6c9-348f89537cb5	render (try A): frame 0 on the plate (hole, coin, can); only its box is taken back
+K3.R	095e7bf0-92f1-45eb-86ae-5925b49b3099	render (try A): H with no coins; only the crown is taken back
+F1.R	751a20c9-21c9-4c73-8ed7-10aebb66ae09	render (try A): the coins shrivelled to pennies; only the crown is taken back
