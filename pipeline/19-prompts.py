@@ -279,6 +279,113 @@ C = {
     CLOCK, STAYC, TAILC, "Sound: a mesh door clicking shut, then wings beating against netting.")),
 }
 
+# ---- the rest (Step 8, after Gate D, approved 29 Nov 2026) ----
+ONE1 = ("It is one solid object: it arrives whole, lands within the first second and then stays perfectly still. It does not "
+        "melt, stretch, fade in or grow out of the ground.")
+B1 = "the tree, its trunk and its coins"
+B2 = "the tree and its coins, the well pipe, the green pump and the black drip ring"
+B3 = "the tree and its coins, the three steel props, the fallen branch, the well pipe, the pump and the drip ring"
+B4 = ("the tree and its coins, the three steel props, the yellow shaker, the grey tray and bin heaped with coins, the fallen "
+      "branch, the pump and the drip ring")
+def still(b): return f"Nothing else in the picture moves or changes: {b} stay exactly as they are."
+C.update({
+ "FC1": ("H", "F1", 3, JN(
+    "The hot summer sun beats down: all the shiny gold coins hanging in the tree's crown shrink and darken into small dull "
+    "copper pennies, and the leaves droop a little.",
+    "Nothing else moves: the trunk, the roots in the cut face, the lawn, the house, the fence and the greenhouse stay exactly "
+    "as they are.", CLOCK, TAIL, "Sound: a dry metallic crinkling, leaves rustling.")),
+ "W1_1": ("F1", "S1_1", 2, JN(
+    "A long round grey steel well pipe slides straight down into the ground at the front right of the lawn: in the cut face "
+    "of the block it runs down through the layers of earth into the band of cyan groundwater, and its top stops just above "
+    "the grass.", ONE1, still(B1), SELF, CLOCK, STAYC, TAIL, "Sound: a steel pipe sliding down into earth with a deep scrape.")),
+ "W1_2": ("S1_1", "S1_2", 2, JN(
+    "A small squat green water pump with a round motor drops straight down out of the sky onto the top of the steel pipe at "
+    "the front edge of the lawn and lands with a heavy clunk.", ONE1,
+    still(B1 + ", and the steel pipe"), SELF, CLOCK, STAYC, TAIL, "Sound: a heavy pump landing on a steel pipe with a clunk.")),
+ "W1_3": ("S1_2", "S1_3", 3, JN(
+    "A black drip hose drops onto the grass and lies flat in one ring round the foot of the trunk, its end running across "
+    "the grass to the green pump; it lands whole within the first second and lies still. Then, all over the crown, the "
+    "small copper pennies swell back into big shiny gold coins and the leaves lift.",
+    "Nothing else moves: the trunk, the steel pipe, the pump, the house, the fence and the greenhouse stay exactly as they "
+    "are.", SELF, CLOCK, STAYC, TAIL, "Sound: a rubber hose landing on grass, then water trickling.")),
+ "FC2": ("S1_3", "F2", 3, JN(
+    "A side branch at the back of the crown, heavy with gold coins, cracks at its base and falls straight back onto the "
+    "wooden fence behind the tree: it lands along the foot of the fence, two fence boards under it snap and bend down, and "
+    "a few gold coins drop onto the grass beside it. The rest of the tree stays where it is.",
+    "Nothing else moves: the well pipe, the pump, the drip ring, the house and the greenhouse stay exactly as they are.",
+    CLOCK, TAIL, "Sound: a branch cracking, wooden fence boards crashing down.")),
+ "W2_1": ("F2", "S2_1", 2, JN(
+    "A straight grey steel prop with a padded Y-shaped fork at its top drops straight down out of the sky and lands "
+    "standing upright on the grass under the tree's left limb, its fork holding the limb, with a solid clank.", ONE1,
+    still(B2 + ", and the fallen branch"), SELF, CLOCK, STAYC, TAIL, "Sound: a steel post landing upright with a clank.")),
+ "W2_2": ("S2_1", "S2_2", 2, JN(
+    "A second straight grey steel prop with a padded Y-shaped fork drops straight down out of the sky and lands standing "
+    "upright on the grass under the tree's right limb, its fork holding the limb, with a solid clank.", ONE1,
+    still(B2 + ", the fallen branch and the first prop"), SELF, CLOCK, STAYC, TAIL,
+    "Sound: a steel post landing upright with a clank.")),
+ "W2_3": ("S2_2", "S2_3", 3, JN(
+    "A third straight grey steel prop with a padded Y-shaped fork drops straight down out of the sky and lands standing "
+    "upright on the grass under the back limb, just right of the trunk and behind it, with a solid clank. Then the heavy "
+    "limbs settle gently onto the three props, and the tree stands steady.", ONE1,
+    still(B2 + ", the fallen branch and the first two props"), SELF, CLOCK, STAYC, TAIL,
+    "Sound: a steel post locking, then a low creak of wood.")),
+ "FC3": ("S2_3", "F3", 3, JN(
+    "The ripe gold coins rain down from the crown like hail: dozens drop through the leaves and bounce across the lawn all "
+    "round the tree, and a dozen hit the glass roof of the greenhouse at the right, whose roof panes shatter into jagged "
+    "holes. The tree stays where it is.",
+    "Nothing else moves: the three steel props, the fallen branch, the pump, the drip ring and the house stay exactly as "
+    "they are.", CLOCK, TAIL, "Sound: coins raining onto grass, glass shattering.")),
+ "W3_1": ("F3", "S3_1", 3, JN(
+    "A low bright yellow self-propelled tree shaker on four black wheels, with nobody in it, rolls in from the right edge "
+    "of the frame across the grass and stops in front of the right prop, its long arm reaching to the trunk and its padded "
+    "clamp closing round the trunk just above the grass with a thud. It is one solid machine: it arrives whole, stops "
+    "within the first second and a half and then stays perfectly still.",
+    still(B3 + ", the coins on the lawn and the broken greenhouse"), CLOCK, STAYC, TAIL,
+    "Sound: a diesel machine rolling on grass, a clamp closing with a thud.")),
+ "W3_2": ("S3_1", "S3_2", 3, JN(
+    "A low, wide grey steel catching tray on small wheels rolls in from the left edge of the frame across the grass and "
+    "stops in front of the trunk, its low end against the trunk. It is one solid object: it arrives whole, stops within "
+    "the first second and a half and then stays perfectly still.",
+    still(B3 + ", the yellow shaker and the coins on the lawn"), SELF, CLOCK, STAYC, TAIL,
+    "Sound: a steel frame rolling on rubber wheels, then a clank as it stops.")),
+ "W3_3": ("S3_2", "S3_3", 2, JN(
+    "An open grey steel bin on four small wheels rolls in from the left edge of the frame and stops on the grass behind "
+    "the left end of the grey tray.", ONE1, still(B3 + ", the yellow shaker, the grey tray and the coins on the lawn"),
+    SELF, CLOCK, STAYC, TAIL, "Sound: a steel bin rolling to a stop with a clank.")),
+ "W3_S": ("S3_3", "S3_S", 3, JN(
+    "The yellow shaker shakes the trunk hard: the whole crown shivers, and about half of its gold coins rain down onto the "
+    "grey tray, where they heap up, and pour into the open bin, which fills to the top. The shaker, the tray and the bin "
+    "stay where they are, and the tree keeps its shape.",
+    "Nothing else moves: the props, the fallen branch, the pump, the drip ring, the house and the greenhouse stay exactly as "
+    "they are.", SELF, CLOCK, TAIL, "Sound: a machine shaking hard, coins pouring onto steel.")),
+ "FC4": ("S3_S", "F4", 3, JN(
+    "In the cut face of the block at the left, thick brown roots creep from the tree's roots across to the left through "
+    "the earth and push in under the grey concrete footing of the house, which cracks and tilts up; then a jagged dark "
+    "crack zigzags up the house's cream wall from its base toward the window.",
+    still(B4), CLOCK, TAIL, "Sound: a deep creak of roots, concrete cracking.")),
+ "W4_1": ("F4", "S4_1", 2, JN(
+    "A tall flat black plastic sheet slides straight down into the ground at the front edge of the lawn by the house: in "
+    "the cut face of the block it shows as a black panel running down through the earth between the house's broken "
+    "footing and the tree's roots.", ONE1, still(B4 + ", the roots and the cracked footing"), SELF, CLOCK, TAIL,
+    "Sound: a stiff plastic sheet sliding into soil with a thump.")),
+ "W4_2": ("S4_1", "S4_2", 2, JN(
+    "A second tall flat black plastic panel slides straight down into the lawn beside the house, just behind the grey "
+    "tray's left end, and stands upright, its top about knee-high above the grass.", ONE1,
+    still(B4 + ", the first black sheet and the cut face"), SELF, CLOCK, STAYC, TAIL,
+    "Sound: a stiff plastic sheet sliding into soil with a thump.")),
+ "W4_3": ("S4_2", "S4_3", 3, JN(
+    "A third tall flat black plastic panel slides straight down into the lawn beside the house, at the left, nearer the "
+    "camera than the second, and stands upright, its top about knee-high above the grass.", ONE1,
+    still(B4 + ", the first two black panels and the cut face"), SELF, CLOCK, STAYC, TAIL,
+    "Sound: a stiff plastic sheet sliding into soil with a thump.")),
+ "LAST": ("S5_3", "S5_L", 3, JN(
+    "Inside the black net, the yellow shaker shakes the trunk again: the crown shivers and a shower of gold coins drops "
+    "from it onto the grey tray and into the bin. Outside the net, three black crows circle in the sky, flapping. The net, "
+    "its door, the poles and everything inside stay where they are.", CLOCK,
+    "Real speed. Motion starts on frame 1. No people, no characters. No text, no captions, no letters. The only animals "
+    "are the crows.", "Sound: a machine shaking, coins pouring onto steel, crows cawing in the distance.")),
+})
+
 def jobs():
     J = {}
     try:

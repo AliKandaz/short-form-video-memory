@@ -70,3 +70,35 @@ W5_3	8c62d751-4e08-48a8-8ed3-acaf0c7f4a1e	clip (pilot, try A): wan2_7 3 s, S5_2 
 BED	c739b0b1-a46f-4d04-a898-a62656f48c62	sound: mirelo_text_to_audio 10 s, the back-yard bed (2.50)
 SPARE_CROWS	e859e9e9-8324-4f0b-bb2d-7e548cc7d0cf	sound: mirelo 3 s, crows and wings (FC5 own sound has a voice-like noise: left out) (0.75)
 SPARE_NET	d5046c64-513a-4b47-8fb0-fe231b3b4e35	sound: mirelo 2 s, a net whoosh (W5_2 own sound nearly silent, -37 dB: left out) (0.50)
+S1_1	9854bbd6-ce1c-432e-a9d2-a9273d2fa39d	upload (29 Nov, for the clips): the well pipe
+S1_2	53db2d55-e73d-4cc7-b683-0c14b2b14dd0	upload: the pump
+F2	73ee172f-f89e-4cf2-b1dc-755d9b4d05d5	upload: the branch on the fence (try B)
+S2_1	16f02047-c276-49c4-a5fc-070016d5e7b3	upload: the left prop
+S2_2	04a77e71-e472-4527-86d5-6ba3e419112a	upload: the right prop
+S2_3	5a6da988-9c8d-4e00-8173-dcdc361bc3f3	upload: the back prop (replaces b17b4611, made before the branch moved to the fence)
+F3	2d924ac0-ae9b-433b-969c-35bafaab88c9	upload: the hail of coins and the smashed greenhouse
+S3_2	3a607ff7-5fab-49ce-b6a7-ab52c0c0cc25	upload: the tray (rebuilt 29 Nov: its rim line cut)
+S3_3	03f168dc-7423-4856-81a0-af22392dd196	upload: the bin (rebuilt; replaces 59a7ec13)
+S3_S	efd17571-ee18-48bb-a4db-d92003cbca2e	upload: the shake (rebuilt: coins only inside the tray and the bin)
+F4	a71e2d7f-c34d-4040-b5c3-1645238aaebf	upload: the roots and the crack (rebuilt: no plank; replaces ca76dea4)
+S4_1	0b2e524f-8f81-4db6-aa7f-6f5b2e67b1b6	upload: the first barrier sheet
+S4_2	c017d88f-d42f-4265-b0c2-4cc48979172c	upload: the second panel (filled whole)
+S5_L	8418b67c-00cc-4311-9208-58b750647e94	upload: the last frame (shaken again, the crows elsewhere)
+FC1	863f995f-0bd0-4135-826f-a9eaaed36fe6	clip (try A): wan2_7 3 s, H -> F1, the coins shrivel to pennies (4.50)
+W1_1	552f9495-6e24-4d8f-930e-cf8258a80ca0	clip (try A): wan2_7 2 s, F1 -> S1_1, the well pipe (3.00)
+W1_2	6f07f728-8f1e-4341-b7b2-0023b07ef8c9	clip (try A): wan2_7 2 s, S1_1 -> S1_2, the pump (3.00)
+W1_3	a5af8640-e04d-4a20-b5f6-15f57244f89e	clip (try A): wan2_7 3 s, S1_2 -> S1_3, the drip ring; the coins gold again (4.50)
+FC2	93187acf-2626-4b7a-939d-fa406845db6b	clip (try A): wan2_7 3 s, S1_3 -> F2, the branch onto the fence (4.50)
+W2_1	1012c89d-52d4-445a-b34c-c767b545ea42	clip (try A): wan2_7 2 s, F2 -> S2_1, the left prop (3.00)
+W2_2	404b6d61-e252-4818-821d-affc32087e98	clip (try A): wan2_7 2 s, S2_1 -> S2_2, the right prop (3.00)
+W2_3	34b1a7e3-65b3-43cc-a658-3bed300dce8c	clip (try A): wan2_7 3 s, S2_2 -> S2_3, the back prop (4.50)
+FC3	b6532568-328b-4829-b67d-4505bc5a4656	clip (try A): wan2_7 3 s, S2_3 -> F3, the hail of coins, the greenhouse (4.50)
+W3_1	247f8815-fe32-45b3-bf55-707613f30fc3	clip (try A): wan2_7 3 s, F3 -> S3_1, the shaker (4.50)
+W3_2	4321e292-c076-4b58-90a5-e36d58c598ab	clip (try A): wan2_7 3 s, S3_1 -> S3_2, the tray (4.50)
+W3_3	0adfac64-152f-43f9-8914-800c8fd6a318	clip (try A): wan2_7 2 s, S3_2 -> S3_3, the bin (3.00)
+W3_S	222c36eb-0791-40b4-9930-25a5855a0711	clip (try A): wan2_7 3 s, S3_3 -> S3_S, the shake (4.50)
+FC4	b954bdae-5253-4261-92a4-69a657bb1e4a	clip (try A): wan2_7 3 s, S3_S -> F4, the roots and the crack (4.50)
+W4_1	8373ccda-fa67-4547-8868-b9d93bed9540	clip (try A): wan2_7 2 s, F4 -> S4_1, the first barrier sheet (3.00)
+W4_2	aa55ebaf-1109-4fc0-af00-590ba2581caa	clip (try A): wan2_7 2 s, S4_1 -> S4_2, the second panel (3.00)
+W4_3	6379932d-7ebc-41e9-b589-ee7125783491	clip (try A): wan2_7 3 s, S4_2 -> S4_3, the third panel (4.50)
+LAST	2e83426e-37e6-4820-93fc-78989fd7abef	clip (try A): wan2_7 3 s, S5_3 -> S5_L, shaken again under the net, the crows outside (4.50)
