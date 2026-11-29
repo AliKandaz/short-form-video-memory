@@ -227,7 +227,57 @@ P["S5_3R"] = (f"{STYLE} {LOCK} Change only this: a door now hangs in the front o
 REFS.update({"S3SR": ["S3_3"]})
 REFS.update({"S4R": ["F4"]})
 REFS.update({"S5_1R": ["F5"]})
-C = {}   # the clips, written at Step 7
+# ---- the clips (Step 7: the pilot, Gate D, is HOOK and loop 5) ----
+CLOCK = "The camera is locked and never moves."
+SELF = "Nobody is there: the parts move by themselves."
+TAIL = "Real speed. Motion starts on frame 1. No people, no characters. No animals. No text, no captions, no letters."
+TAILC = ("Real speed. Motion starts on frame 1. No people, no characters. No text, no captions, no letters. The only animals "
+         "are the crows.")
+STAYC = ("The house, the fence, the greenhouse, the lawn and the cut face of the block stay exactly as they are: no hole, pit "
+         "or trench opens anywhere.")
+ONES = ("They are solid objects: they arrive whole, all at the same moment, land within the first second and then stay "
+        "perfectly still. They do not melt, stretch, fade in or grow out of the ground.")
+BUILT5 = "the tree and its coins, the steel props, the yellow shaker, the grey tray and bin, the black panels and the green pump"
+def JN(*parts): return " ".join(p for p in parts if p)
+# key -> (start still, end still, seconds, prompt, model, [middle keyframes, in order])
+C = {
+ "HOOK": ("S0", "H", 3, JN(STYLE,
+    "The gold coin drops into the small hole in the lawn and the green watering can lifts away out of the top of the "
+    "frame. At once a tree grows up out of the hole in three quick stages: a thin sapling pushes up out of the ground, it "
+    "thickens into a young tree with a round green crown, and it grows into a big broad tree with a grey-brown trunk; in "
+    "the last moment shiny gold coins swell out among its leaves all over the crown. Below the lawn, in the cut face of "
+    "the ground, its roots spread down through the soil as it grows. The house, the fence and the greenhouse stay exactly "
+    "as they are.", CLOCK, TAIL, "Sound: a soft rustle of leaves growing fast, then a bright shimmer of coins."),
+    "kling4_0", ["K1", "K2", "K3"]),
+ "FC5": ("S4_3", "F5", 3, JN(STYLE,
+    "A flock of black crows swoops down out of the sky and lands all over the top of the tree's crown, pecking at the "
+    "gold coins that hang among the leaves; then the whole flock takes off again and flies away out of the top of the "
+    "frame, each crow carrying a gold coin in its beak, and the crown is left with far fewer coins. Nothing else in the "
+    "picture moves or changes: the steel props, the yellow shaker, the grey tray and bin, the black panels, the green "
+    "pump, the house and the greenhouse stay exactly as they are.", CLOCK, TAILC,
+    "Sound: crows cawing, many wings flapping, leaves rustling."), "kling4_0", ["F5m"]),
+ "W5_1": ("F5", "S5_1", 3, JN(
+    "Four tall straight black steel poles drop straight down out of the sky at the same moment and drive into the ground "
+    "with heavy thuds: one at each front corner of the lawn, so tall that it runs from above the top of the frame down to "
+    "the grass, and one at each back corner by the fence, behind the tree.", ONES,
+    f"Nothing else in the picture moves or changes: {BUILT5} stay exactly as they are.", SELF, CLOCK, STAYC, TAIL,
+    "Sound: four steel poles thudding into the ground together.")),
+ "W5_2": ("S5_1", "S5_2", 3, JN(
+    "A huge, fine black bird net falls from above the top of the frame in one piece, drops over the tops of the four "
+    "poles and falls straight down the front and the sides to the grass, like a see-through curtain coming down over the "
+    "whole tree; its bottom edge lands on the grass at the front edge of the lawn, and the net hangs still. It is one net: "
+    "it comes down whole and then hangs perfectly still. It does not fade in, spread or grow. Through its mesh the tree, "
+    "its coins and the machines stay clearly visible and do not move.",
+    f"Nothing else in the picture moves or changes: the four poles, {BUILT5} stay exactly as they are.", SELF, CLOCK,
+    STAYC, TAIL, "Sound: a big net dropping with a soft whoosh and settling.")),
+ "W5_3": ("S5_2", "S5_3", 3, JN(
+    "A tall door frame of thin black steel tubes, covered with the same fine mesh, swings in on its hinges into the front "
+    "of the net, in front of the trunk, and clicks shut. Right after, three black crows dive down at the net out of the "
+    "sky, bounce off the mesh with their wings spread and veer away into the sky: one to the left, one to the right and "
+    "one to the top. The door is one solid part: it arrives whole and then stays shut and perfectly still.",
+    f"Nothing else in the picture moves or changes: the net, the four poles, {BUILT5} stay exactly as they are.", SELF,
+    CLOCK, STAYC, TAILC, "Sound: a mesh door clicking shut, then wings beating against netting.")),
+}
 
 def jobs():
     J = {}
@@ -251,10 +301,12 @@ if __name__ == "__main__":
             if refs: prm["medias"] = [{"role": "image_references", "value": J[r]} for r in refs]
         else:
             a, b, secs, prompt = C[k][:4]
-            model = C[k][4] if len(C[k]) > 4 else "wan2_7"
-            prm = {"model": model, "resolution": "720p", "aspect_ratio": "9:16", "duration": secs,
-                   "medias": [{"role": "start_image", "value": J[a]}] + ([{"role": "end_image", "value": J[b]}] if b else []),
+            model = C[k][4] if len(C[k]) > 4 else "wan2_7"; mids = C[k][5] if len(C[k]) > 5 else []
+            medias = [{"role": "start_image", "value": J[a]}] + [{"role": "image_references", "value": J[m]} for m in mids]
+            if b: medias.append({"role": "end_image", "value": J[b]})
+            prm = {"model": model, "resolution": "720p", "aspect_ratio": "9:16", "duration": secs, "medias": medias,
                    "prompt": prompt}
+            if model == "kling4_0": prm["mode"] = "image-to-video"
         if "FOLDER" in J: prm["folder_id"] = J["FOLDER"]
         out.append({"index": i, "params": prm})
     print(json.dumps(out, ensure_ascii=False))

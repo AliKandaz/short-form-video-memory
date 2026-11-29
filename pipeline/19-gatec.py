@@ -4,7 +4,7 @@ import cv2, numpy as np, sys, json
 from PIL import Image, ImageDraw, ImageFont
 import importlib.util, os
 _s = importlib.util.spec_from_file_location('cutlib', __file__.replace('19-gatec.py', '18-cutlib.py')); C = importlib.util.module_from_spec(_s); _s.loader.exec_module(C)
-D = os.environ.get('V19', '/tmp/claude-0/-home-user-short-form-video-memory/cedd7672-68d0-5f96-beb7-edfebc7043c8/scratchpad/v19/'.replace('-home-user-short-form-video-memory', '-home-user'))
+D = os.environ.get('V19', '/tmp/claude-0/-home-user-short-form-video-memory/cedd7672-68d0-5f96-beb7-edfebc7043c8/scratchpad/v19/')
 LADDER = [  # key, view, what it shows, the clip that ends on it
  ('S0', 'tree', 'frame 0: the coin falls in', ''),
  ('K1', 'tree', 'growth: a sapling (key)', 'HOOK 0.75 s'),

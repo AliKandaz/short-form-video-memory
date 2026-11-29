@@ -7,7 +7,7 @@ the make-believe coin tree and Zack D. Films' video weighed). The script is `19-
 with the street card); the bill is `19-bill.md` ($121,134, spoken "about a hundred and twenty thousand dollars").
 Balance at the start: 336.14 Higgsfield credits (Ultra; the plan renews about 11 Dec 2026). **Gate B approved on 29 Nov
 2026** (the quote of 190.13). **Gate C shown on 29 Nov 2026:** 28 stage pictures and the whole narration; 28.58 credits
-spent (19 picture tries 23.75, one narration take 4.83); no clip rendered.
+spent (19 picture tries 23.75, one narration take 4.83); no clip rendered. **Gate C approved on 29 Nov 2026.** **Gate D shown on 29 Nov 2026:** the pilot (the hook and loop 5), five clips all usable at the first render; 60.83 credits spent in all.
 
 ## Gate A
 
@@ -281,3 +281,45 @@ file plays): "you" in "So you sink" at 6.8 s (0.55); "But ripe," at 25.6 s ("But
 "props" ran straight into "But", and the beat put in before it is 0.5 s); "tree" in "This is a tree shaker." at 35.8 s
 (small.en alone; medium.en sure); "and" at 55.6 s (0.50); "bill" at 60.4 s (0.59). No "?" or "!" heard. The file played
 at Gate C is `audio/narr_gateC.mp3` in the session's work folder.
+
+## Step 7: the pilot (Gate D, 29 Nov 2026)
+
+**Five clips, every one usable at the first render (28.50):** the hook (`kling4_0`, 3 s, S0 through K1, K2 and K3 to H) and
+failure 5 (`kling4_0`, 3 s, S4_3 through F5m to F5), and the poles, the net and the door (`wan2_7`, 3 s each). The hook's
+quote had been a 5 s clip at 1.25×; the premise takes only 2.6 s at 1.1×, so it is 3 s (5.00 less). All five start and
+end on their pictures within 0.16 px (`steps-check.py`). Read off strips and the motion inside each part's own box
+(`19-build.py` READ and SETTLE):
+- **HOOK:** the can pours and the coin drops in (0–0.3 s), the can lifts away, a sprout at 0.6 s, a young tree at 1.2 s,
+  the full tree by 1.6–2.0 s, the coins swell out from 2.3 s (on "money tree"); settled by 2.6 s. Frame 0 is the naive
+  step being done.
+- **FC5:** crows swoop in from 0.3 s and are on the crown by 1.0 s (on "crow"), peck, take off at 1.8 s and are gone by
+  2.67 s.
+- **W5_1:** the front poles slide down from above the frame and touch the grass at 0.40 s (on "pole"); the back two drop
+  in behind the crown and settle by 1.40 s.
+- **W5_2:** the net falls from the top as one dark sheet over the poles from 0.3 s, reaches the grass by 1.0–1.2 s (on
+  "net") and settles into the see-through mesh by 2.45 s. It falls; it does not fade in.
+- **W5_3:** the door swings in on its hinges from 0.1 s and shuts at 0.83 s (on "door"); then the crows dive at the net,
+  bounce off and veer away, still flying at the clip's end.
+
+**The step beats** (`19-narr.py`, steps-timing.py `--gaps`): after "pole" the poles need 1.0 s to settle and the net 1.07 s
+to come down, so the landings are 2.27 s apart (were 1.81); after "net", 2.15 s (were 1.69): +0.46 s of silence after
+each, at the pause that follows the word ("…a tall pole. Over their tops you drop a net, and in front…"). The narration
+runs 63.66 s (`audio/narr_pilot.wav`, `19-words-pilot.json`). The other step beats wait for their clips (Step 8).
+
+**The edit** (`19-build.py pilot`, 18-build.py's machinery): each step on its word and at rest 0.20 s before the next
+starts; nothing cut while moving; no clip started on its first four frames (kling's frame 0 is its picture, so the hook
+starts there). The switch from failure 5's last frame (a kling rendering of F5) to the poles' clip (a wan2_7 rendering of
+F5) is made in the still moment after the crows have gone (`prehold`), not under the poles' fall: there it measured 3.06,
+here 2.06. **Joins** (`joins_check.py`, a resting picture 0.19): 2.06, 1.15, 1.02; no landings under 1.6 s apart; nothing
+stands still for 2 s (the longest rest, the robbed tree before the poles, 1.56 s). Loudness −14.1 LUFS, true peak −1.8 dB;
+the bed 20 dB under the voice in the quietest moments (`BED_UNDER` 8: at 15 it sat 27 dB under).
+
+**Sound:** the hook, the poles and the door keep their own sounds (the poles' two thuds sit on the front and the back
+poles' landings, the door's click at 0.6 s). **Left out:** failure 5's own sound (a recogniser hears "I don't know if you
+want to talk about it." in it) and the net's (−37 dB, nearly silent); each is replaced by a generated sound placed on its
+picture (crows and wings, 3 s; a net's whoosh, 2 s; 1.25). The bed: a 10 s back-yard bed (2.50), looped.
+
+Spend at Gate D: 60.83 of the 190.13 quote (pictures 23.75, narration 4.83, clips 28.50, sound 3.75). Files: the pilot
+`work/pilot.mp4` and the clips as they came `work/pilot_natural.mp4` in the session's work folder; `19-pilot-hook.jpg`,
+`19-pilot-steps.jpg` and `19-pilot-joins.jpg` here. F4's upload (ca76dea4) is from before the plank was taken out of
+it: it is uploaded again before FC4 and W4_1.

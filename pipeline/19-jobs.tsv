@@ -51,3 +51,22 @@ S4_3	-	local: S4_2 with the third panel, nearest the house, from S4R (the render
 F5m	-	local: S4_3 with the crows from F5mR, taken by dark colour (19-stage.py take_dark; the coins in their beaks are not taken)
 F5	e3932634-dd38-48e2-9b80-e9d81b0ff84f	upload (local): S4_3 with 60 coins pecked off the crown, each hole filled with leaves cloned from nearby (19-stage.py pluck; no render)
 S5_1R	3df73c89-ffc3-4660-bb65-dc59b25cfb51	render (try A) on F5: the four poles
+S0	6f872a20-f6b3-4f85-8385-474ea484bac1	upload (29 Nov, for the clips): frame 0
+K1	0280cbdf-0f0c-4268-89df-5bc3623e3b08	upload: the hook's first growth keyframe
+K2	1957f1fb-30ac-4b82-88ea-1a9d32b68b65	upload: the hook's second growth keyframe
+K3	edfdac1d-c017-4702-9250-3506ee56c4de	upload: the hook's third growth keyframe
+S4_3	1b6260c1-b832-4f50-90c9-f798fc32b339	upload: the third barrier panel (rebuilt 29 Nov: the tray line, the plank and the panels fixed)
+F5m	9d9395cc-25b6-43e7-8cc7-3694836a2f86	upload: the crows on the crown (rebuilt on the fixed S4_3)
+F5	70aa8ce2-0127-441b-a699-32457d4d0ac8	upload: the pecked crown (rebuilt; replaces e3932634, which was made before the fixes)
+S5_1	d871b956-c940-4016-9983-03313df229e8	upload: the four poles, drawn (19-stage.py poles)
+S5_2	f1634aa6-5627-47ea-ae30-c092f50a0b62	upload: the net, drawn (19-stage.py net)
+S5_3	b7ce3155-2beb-45f8-8860-cf3f8cbb0b7c	upload: the door and the three crows outside the net (19-stage.py s5_3)
+# note: F4's upload above (ca76dea4) is from before the plank was taken out of it: upload F4 again before FC4 and W4_1.
+HOOK	9ba7de3c-310c-428d-8270-a3e720b05b8c	clip (pilot, try A): kling4_0 3 s, S0 -> K1, K2, K3 -> H (7.50)
+FC5	50837b05-763e-474a-bb50-8ed2043a5618	clip (pilot, try A): kling4_0 3 s, S4_3 -> F5m -> F5 (7.50)
+W5_1	20cf23c1-4409-46b6-8391-65aee32535f2	clip (pilot, try A): wan2_7 3 s, F5 -> S5_1, the four poles (4.50)
+W5_2	5b1db121-e500-4a30-8fd3-e15a2eb440cf	clip (pilot, try A): wan2_7 3 s, S5_1 -> S5_2, the net (4.50)
+W5_3	8c62d751-4e08-48a8-8ed3-acaf0c7f4a1e	clip (pilot, try A): wan2_7 3 s, S5_2 -> S5_3, the door and the crows (4.50)
+BED	c739b0b1-a46f-4d04-a898-a62656f48c62	sound: mirelo_text_to_audio 10 s, the back-yard bed (2.50)
+SPARE_CROWS	e859e9e9-8324-4f0b-bb2d-7e548cc7d0cf	sound: mirelo 3 s, crows and wings (FC5 own sound has a voice-like noise: left out) (0.75)
+SPARE_NET	d5046c64-513a-4b47-8fb0-fe231b3b4e35	sound: mirelo 2 s, a net whoosh (W5_2 own sound nearly silent, -37 dB: left out) (0.50)

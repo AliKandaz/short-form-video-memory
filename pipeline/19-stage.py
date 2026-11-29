@@ -4,7 +4,7 @@
 #   PYTHONPATH=<lib> python3 19-stage.py <step> [args]      (reads and writes <scratch>/v19/stills)
 import sys, os, importlib.util, cv2, numpy as np
 _s = importlib.util.spec_from_file_location('cutlib', __file__.replace('19-stage.py', '18-cutlib.py')); C = importlib.util.module_from_spec(_s); _s.loader.exec_module(C)
-D = os.environ.get('V19', '/tmp/claude-0/-home-user/cedd7672-68d0-5f96-beb7-edfebc7043c8/scratchpad/v19/')
+D = os.environ.get('V19', '/tmp/claude-0/-home-user-short-form-video-memory/cedd7672-68d0-5f96-beb7-edfebc7043c8/scratchpad/v19/')
 W, H = 768, 1360
 def rd(k): return cv2.imread(D + f'stills/{k}.png')
 def wr(k, im):
