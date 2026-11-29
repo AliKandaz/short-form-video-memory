@@ -105,6 +105,128 @@ P["F1"] = (f"{STYLE} {LOCK} Change only this: every gold coin on the tree has sh
            f"its trunk, its limbs and its roots in the cut face stay exactly as they are. {GREEN} {KEEP} {NOONE}")
 REFS["F1"] = ["H"]
 
+# ---- loop 1, the water well: one render of the finished well; each step's own pixels are taken from it in turn
+# (the pipe in the cut face, the pump at the lawn's front edge, the drip ring round the trunk: three separate spots) ----
+P["W1R"] = (f"{STYLE} {LOCK} Change only this: a water well and its watering are added. At the front right of the lawn, "
+            f"about 72% across the frame, a long round grey steel well pipe goes straight down into the ground: in the cut "
+            f"face of the block it shows as a straight grey steel pipe running down from the front edge of the lawn, about "
+            f"66% down, through the soil layers and into the band of groundwater, about 84% down. On top of the pipe, "
+            f"standing on the grass right at the front edge of the lawn, sits a small squat green water pump with a round "
+            f"motor, about knee-high. A black drip hose runs from the pump across the grass to the tree and lies in one flat "
+            f"ring on the grass round the foot of the trunk, about two arm-spans across. The tree, the pennies on it, its "
+            f"trunk and its roots stay exactly as they are. {GREEN} {KEEP} {NOONE}")
+REFS["W1R"] = ["F1"]
+
+# ---- loop 2 (rendered on H: only their own spots are taken back into the chain) ----
+P["F2R"] = (f"{STYLE} {LOCK} Change only this: a side branch at the left of the crown, loaded with gold coins, has cracked "
+            f"off where it joined the tree and fallen: it lies broken across the top of the wooden fence at the back left, "
+            f"between the house and the trunk, about 18% to 38% across the frame, and the fence panel under it is knocked "
+            f"flat onto the grass; a few gold coins lie on the grass beside it. Where the branch was, the lower left side of "
+            f"the crown has a gap, with the fence and the sky showing through it, and a pale broken stub shows where it "
+            f"snapped. The rest of the tree, its coins, its trunk and its roots stay exactly as they are. {GREEN} {KEEP} "
+            f"{NOONE}")
+P["S2R"] = (f"{STYLE} {LOCK} Change only this: three steel props now hold up the tree's main limbs. Each prop is one "
+            f"straight grey steel post with a padded Y-shaped fork at its top, standing upright on the grass and holding the "
+            f"underside of a limb in its fork. The first stands under the left limb, about 33% across the frame, its foot "
+            f"on the grass about 60% down and its fork about 46% down. The second stands under the right limb, about 64% "
+            f"across, its foot on the grass about 60% down and its fork about 45% down. The third stands further back under "
+            f"the back limb, about 57% across, its foot on the grass about 55% down and its fork about 43% down. Each casts "
+            f"a thin soft shadow on the grass. The tree, its coins, its trunk and its roots stay exactly as they are. "
+            f"{GREEN} {KEEP} {NOONE}")
+REFS.update({"F2R": ["H"], "S2R": ["H"]})
+
+# ---- loop 3, rendered on S2_3 (uploaded): the hail of coins first, then the machines on F3 ----
+P["F3R"] = (f"{STYLE} {LOCK} Change only this: many ripe gold coins have just dropped from the tree like hail: dozens of "
+            f"gold coins lie scattered over the grass all round the tree, and the glass roof of the greenhouse at the right "
+            f"is smashed: its roof panes are broken into jagged holes, with shards of glass lying on its frame and on the "
+            f"grass beside it. The crown keeps most of its coins. The three steel props, the fallen branch, the black drip "
+            f"ring, the green pump and the well pipe stay exactly as they are. {GREEN} {KEEP} {NOONE}")
+REFS["F3R"] = ["S2_3"]
+
+# ---- rendered on S2_3 as well: regions loop 3 never changes (the cut face and wall at the left; the crows, taken by colour) ----
+P["F4R"] = (f"{STYLE} {LOCK} Change only this: the tree's roots have crept under the house. In the cut face of the block at "
+            f"the left, thick brown roots now run from the tree's roots across to the left, through the brown earth, and "
+            f"push in under the grey concrete footing of the house at the far left, which is cracked and tilted up a little; "
+            f"and a jagged dark crack zigzags up the house's cream wall from its base toward the window. Everything else "
+            f"stays exactly as it is: the tree and its coins, the three steel props, the fallen branch, the drip ring, the "
+            f"pump and the well pipe. {GREEN} {KEEP} {NOONE}")
+P["F5mR"] = (f"{STYLE} {LOCK} Change only this: a flock of about a dozen big black crows has landed all over the tree's "
+             f"crown: they perch on the outer branches among the leaves, pecking at the gold coins, two with a coin held in "
+             f"their beak, and two more black crows are flying in from the sky above the tree with their wings spread. "
+             f"Everything else stays exactly as it is: the tree and its coins, the three steel props, the fallen branch, the "
+             f"drip ring, the pump and the well pipe. {GREEN} {KEEP} No people. The only animals are the crows.")
+REFS.update({"F4R": ["S2_3"], "F5mR": ["S2_3"]})
+
+# F2 try B: the first branch lay across the lawn by the house, where loop 4's root barrier goes: this one lies along the top
+# of the fence behind the tree, the strip beside the house left clear (rendered on S1_3, before the props).
+P["F2R.B"] = (f"{STYLE} {LOCK} Change only this: a side branch at the back of the crown, loaded with gold coins, has cracked "
+              f"off where it joined the tree and fallen straight back onto the wooden fence behind the tree: it lies along "
+              f"the top of the fence, from about 22% to 46% across the frame, its leaves and gold coins draped over the fence "
+              f"boards, and two fence boards under it are snapped and bent down; a few gold coins lie on the grass at the foot "
+              f"of the fence. Nothing lies on the lawn in front of the fence, and the strip of lawn beside the house stays "
+              f"clear. The rest of the tree, its coins, its trunk and its roots, the drip ring, the pump and the well pipe "
+              f"stay exactly as they are. {GREEN} {KEEP} {NOONE}")
+REFS["F2R.B"] = ["S1_3"]
+# loop 3's machines, rendered on S2_3 (only the machines are taken back, as big objects, onto F3)
+P["S3R"] = (f"{STYLE} {LOCK} Change only this: a shake-and-catch harvester now stands at the foot of the tree, in two parts, "
+            f"with nobody in it. At the right, a low bright yellow self-propelled tree shaker on four black wheels, about as "
+            f"long as a small car, has driven in from the right: its long arm reaches to the trunk and grips it with a "
+            f"padded clamp just above the grass; its body sits on the grass in front of the right steel prop, from about 55% "
+            f"to 80% across the frame and from about 55% to 65% down. At the left, a low catching frame on wheels, a wide "
+            f"shallow grey steel tray sloping down toward the trunk, has rolled in from the left and meets the shaker under "
+            f"the crown, from about 24% to 46% across and from about 57% to 65% down. Behind the catching frame, a big open "
+            f"grey steel bin on small wheels stands on the grass, about 28% to 40% across and 51% to 57% down, with a short "
+            f"conveyor from the frame's low end up to its rim. No driver, no text, no logos. The tree, its coins, the three "
+            f"steel props, the drip ring, the pump and the well pipe stay exactly as they are. {GREEN} {KEEP} {NOONE}")
+REFS["S3R"] = ["S2_3"]
+
+# the catching frame and the bin again, on S3_1 (the coins already on the grass, so only the new objects differ): S3R put the
+# bin by the house, where loop 4's root barrier goes, and its frame came out with a slab of redrawn lawn
+P["S3R.B"] = (f"{STYLE} {LOCK} Change only this: at the left of the trunk, a low catching frame now stands on the grass: a "
+              f"wide, shallow grey steel tray on small wheels, sloping down toward the trunk, lying across the front of the "
+              f"lawn from about 21% to 45% across the frame and from about 62% to 66% down, its low edge against the trunk; "
+              f"and behind its left end, between the tray and the fallen branch, stands an open grey steel bin on four small "
+              f"wheels, about knee-high, from about 22% to 31% across and from about 55% to 61% down. Nobody is there. The "
+              f"tree, its coins, the coins on the grass, the yellow shaker, the three steel props, the fallen branch, the "
+              f"drip ring, the pump and the well pipe stay exactly as they are. {GREEN} {KEEP} {NOONE}")
+REFS["S3R.B"] = ["S3_1"]; REFS["S3R.C"] = ["S3_1"]; P["S3R.C"] = P["S3R.B"]
+
+# ---- the rest of the ladder, each rendered on the picture before it (uploaded) and only its own part taken back ----
+P["S3SR"] = (f"{STYLE} {LOCK} Change only this: the yellow shaker has just shaken the tree. About half of the gold coins have "
+             f"fallen from the crown: they lie heaped on the grey catching tray, and the open grey steel bin behind the tray is "
+             f"heaped full of gold coins; the crown keeps the other half of its coins. Everything else stays exactly as it is: "
+             f"the tree's shape, the shaker, the tray, the bin, the three steel props, the fallen branch, the coins on the "
+             f"grass, the drip ring, the pump and the well pipe. {GREEN} {KEEP} {NOONE}")
+P["S4R"] = (f"{STYLE} {LOCK} Change only this: three tall black plastic root-barrier panels are now sunk upright into the "
+            f"ground in one straight row along the side of the house, in the strip of lawn between the house's wall and the "
+            f"steel tray, about 12% to 15% across the frame: each is a stiff, flat black sheet standing on its edge, set front "
+            f"to back along the house's wall, its top about knee-high above the grass. The first stands at the front edge of "
+            f"the lawn: in the cut face of the block below it, its black sheet runs straight down through the soil, deeper "
+            f"than the roots, from about 66% to 82% down, just right of the house's broken footing, cutting through the roots "
+            f"that run under the house. The second stands just behind the first, and the third behind that, near the fence. "
+            f"Everything else stays exactly as it is: the tree, its coins, the props, the fallen branch, the shaker, the tray, "
+            f"the bin, the pump, the well pipe, the crack in the wall and the roots. {GREEN} {KEEP} {NOONE}")
+P["F5R"] = (f"{STYLE} {LOCK} Change only this: about a third of the gold coins are gone from the tree's crown, pecked off: "
+            f"bare stalks and gaps show where they hung, and a few leaves are torn. Everything else stays exactly as it is. "
+            f"{GREEN} {KEEP} {NOONE}")
+P["S5_1R"] = (f"{STYLE} {LOCK} Change only this: four tall straight black steel poles now stand upright at the four corners of "
+              f"the lawn, round the tree and the machines, each driven into the grass and reaching well above the top of the "
+              f"crown, to about 4% down the frame: two at the front edge of the lawn, about 6% and 95% across the frame, and "
+              f"two at the back by the fence, about 14% and 88% across. Nothing hangs from them. Everything else stays "
+              f"exactly as it is. {GREEN} {KEEP} {NOONE}")
+P["S5_2R"] = (f"{STYLE} {LOCK} Change only this: a fine black bird net now hangs over the four tall poles: it is draped "
+              f"over their tops like a big tent above the whole tree and falls straight down to the grass on every side, see-"
+              f"through, so the tree, its coins and the machines show clearly through the mesh. Everything else stays "
+              f"exactly as it is. {GREEN} {KEEP} {NOONE}")
+P["S5_3R"] = (f"{STYLE} {LOCK} Change only this: a door now hangs in the front of the black bird net, between about 44% and "
+              f"56% across the frame at the front edge of the lawn: a tall rectangular frame of thin black steel covered with "
+              f"the same see-through mesh, on two hinges, closed. Outside the net, three black crows fly away from it into "
+              f"the sky with their wings spread. Everything else stays exactly as it is. {GREEN} {KEEP} No people. The only "
+              f"animals are the crows.")
+
+REFS.update({"S3SR": ["S3_3"]})
+REFS.update({"S4R": ["F4"]})
+REFS.update({"S5_1R": ["F5"]})
 C = {}   # the clips, written at Step 7
 
 def jobs():

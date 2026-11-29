@@ -5,8 +5,9 @@ your yard"; sound: bed and effects; dog: no). It is not one of B11–B21. Writte
 **Gate A approved by the user on 29 Nov 2026** ("approve": the title, the script, the loops and the bill as below, with
 the make-believe coin tree and Zack D. Films' video weighed). The script is `19-script.txt` (213 spoken words, ~69.4 s
 with the street card); the bill is `19-bill.md` ($121,134, spoken "about a hundred and twenty thousand dollars").
-Balance at the start: 336.14 Higgsfield credits (Ultra; the plan renews about 11 Dec 2026). **Gate B shown on 29 Nov
-2026** (the quote of 190.13); nothing spent.
+Balance at the start: 336.14 Higgsfield credits (Ultra; the plan renews about 11 Dec 2026). **Gate B approved on 29 Nov
+2026** (the quote of 190.13). **Gate C shown on 29 Nov 2026:** 28 stage pictures and the whole narration; 28.58 credits
+spent (19 picture tries 23.75, one narration take 4.83); no clip rendered.
 
 ## Gate A
 
@@ -234,3 +235,49 @@ second.
 
 Balance 336.14; after the quote 146.01 if the reserve is used, 170.81 if it is not. Before Gate C the spend is the pictures
 and the narration only (57.33 at most without the reserve); the clips wait for Gate C, and all but the pilot for Gate D.
+
+## Steps 4–6: the pictures and the narration (Gate C, 29 Nov 2026)
+
+**The pictures: 28 stages and two keys from 19 tries (23.75 credits).** Every stage is the one before it with its step
+alone changed (`19-stage.py`; CLAUDE.md 7.1): a render is made on a picture of the ladder and only the step's own pixels
+are taken back, or the step is drawn here. What came from where:
+- **Renders, the step taken back:** frame 0's hole, coin and can (S0.R on the plate); the crown with no coins (K3.R), with
+  pennies (F1.R); the well pipe, pump and drip ring (W1R, one render for three steps); the branch on the fence (F2R.B);
+  the props (S2R; the back prop is the right one copied, the render hid it); the hail and the smashed greenhouse (F3R);
+  the shaker, the tray and the bin (S3R, S3R.C); the shake (S3SR: the crown with half its coins, the heaps in the tray and
+  the bin, each only inside its container); the roots, the cracked footing and the wall crack (F4R); the three barrier
+  panels (S4R, each filled to its outline); the crows (F5mR, by their dark colour).
+- **Drawn here, no render:** the young trees of the hook (K1, K2: K3's tree scaled about its foot); the coins pecked off
+  (F5: 60 coins filled with leaves cloned from nearby, `pluck`; 25 more for the last frame); the four poles (S5_1R put
+  them short and mid-lawn, too low for a net over the crown: drawn instead in the render's black steel, the front two
+  leaving the top of the frame, the back two showing only above and below the crown); the net (a diamond mesh of thin
+  strands over the front face, a finer and fainter one where the far faces show against the sky, the house, the fence and
+  the greenhouse, ropes along its roof edges, its hems on the grass: a net taken back from a render would bring the
+  render's tree and coins with it); the door (a frame of thin tubes, a middle rail, two hinges, a steel latch); the crows
+  outside the net (F5mR's two flying crows, placed, scaled and turned).
+- **Fixed on 29 Nov before Gate C** (each would have been a morph in its clip): F4 had taken a plank and a patch of
+  yellower grass along with the wall crack (the crack's box now stops at the wall's foot); the tray carried a thin rim line
+  to its left (cut where the tray's body begins); the coins of the shake had been taken from a box and left dark rims on
+  the grass beside the tray (now only inside the tray and the bin); two barrier panels had holes and a gap where the
+  colour cut missed them (each is now its whole outline, behind the tray).
+
+**The check** (`steps-check.py --stills`, every neighbouring pair; `19-gatec.py` makes the sheets): the view holds at
+0.0 px in 26 of the 27 pairs and 0.2 px in one (K2 to K3); no tone drift but the net's own shade (L −3.6). What changed,
+in % of the frame: the hook 4.8, 12.3, 31.3 (the tree growing), 6.1 (its coins); F1 4.0; the well 0.7, 0.5, 4.2 (the ring,
+and the coins gold again); F2 2.2; the props 0.3, 0.3, 0.3; F3 1.0; the shaker 2.4, the frame 1.0, the bin 0.7, the shake
+3.7; F4 2.5 (the cut face and the wall only); the sheets 0.4, 0.4, 0.7; F5m 4.1 (the crows), F5 4.9 (crows gone, coins
+pecked; 1.1 against S4_3); the poles 3.8, the net 17.2, the door 1.0 (with the three crows), the last frame 2.1 (coins and
+crows). Every change is the step's own; nothing else moved.
+
+**The narration: take A, one take (4.83).** 213 words; raw 72.91 s; pauses tightened to 0.15 s, the beats before each "But"
+and after the premise kept at 0.5 s, then 1.1×: 61.74 s; plus 1.0 s after "This is a tree shaker." for the shake: **62.77 s**.
+The landing words fall 1.62–2.29 s apart (none under 1.6). The "But"s land at 3.30, 14.31, 25.62, 37.94 and 48.85 s (the
+last at 78%). Step beats (up to 0.6 s after "shaker", "frame", "pole" and "net") are settled from the clips at Step 8,
+and with the 1.5 s street card the video comes to about 66–67 s.
+
+**The narration check, told nothing** (`narration-check.py`, small.en and medium.en; `transcribe.py` with Parakeet):
+word for word in all three. Each naming sentence heard alone by both models, word for word. Flagged (times as the Gate C
+file plays): "you" in "So you sink" at 6.8 s (0.55); "But ripe," at 25.6 s ("But" 0.30, "ripe" 0.52: in the raw take
+"props" ran straight into "But", and the beat put in before it is 0.5 s); "tree" in "This is a tree shaker." at 35.8 s
+(small.en alone; medium.en sure); "and" at 55.6 s (0.50); "bill" at 60.4 s (0.59). No "?" or "!" heard. The file played
+at Gate C is `audio/narr_gateC.mp3` in the session's work folder.

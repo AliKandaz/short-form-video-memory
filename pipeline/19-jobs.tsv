@@ -13,3 +13,41 @@ H.A	750db09f-c463-4332-9f99-bfd68d313921	H try A accepted as H
 S0.R	551d58cd-7274-4c65-b6c9-348f89537cb5	render (try A): frame 0 on the plate (hole, coin, can); only its box is taken back
 K3.R	095e7bf0-92f1-45eb-86ae-5925b49b3099	render (try A): H with no coins; only the crown is taken back
 F1.R	751a20c9-21c9-4c73-8ed7-10aebb66ae09	render (try A): the coins shrivelled to pennies; only the crown is taken back
+F1	98f9c851-3dde-4dbb-a107-c65d45033d54	upload: H with only the crown taken from F1.R (the pennies)
+S0	-	local: the plate with only the hole, coin and can taken from S0.R (upload before the clips)
+K3	-	local: H with only the crown taken from K3.R (no coins)
+K2	-	local: K3's tree at 0.62 on the plate (19-stage.py young)
+K1	-	local: K3's tree at 0.34 on the plate
+W1R	67aa01a0-7922-4243-8c87-3df5ce962327	render (try A) on F1: the well pipe, pump and drip ring; each step taken from it in turn
+F2R	50e145b1-dd8c-4c77-8664-5eafbfd737c1	render (try A) on H: the branch fallen on the fence; only its spot taken
+S2R	7089216b-dda5-48d6-b508-7e7ae0511343	render (try A) on H: three steel props; each prop taken in turn
+S1_1	-	local: F1 with the well pipe taken from W1R (cut face only)
+S1_2	-	local: S1_1 with the pump taken from W1R
+S1_3	-	local: S1_2 with the drip ring and hose taken from W1R, and H's crown (the coins gold again)
+F2	-	local: S1_3 with the fallen branch and broken boards taken from F2R (19-stage.py f2)
+S2_1	-	local: F2 with the left prop taken from S2R by its steel colour, and its shadow
+S2_2	-	local: S2_1 with the right prop
+S2_3	b17b4611-f790-4ad3-8eaa-d969ff7fdde6	upload: S2_2 with the right prop copied back to 59.7% across as the back prop (the render hid it)
+F3R	6c21898a-ed8e-41d7-88cc-32ef6d532ff6	render (try A) on S2_3: coins hailed onto the lawn, the greenhouse roof smashed
+F4R	6b1e6348-c364-4087-ae48-5064cb42d58a	render (try A) on S2_3: roots under the footing, a crack up the wall
+F5mR	7339fe4c-9b31-4bc1-a45f-0c6d42fd7199	render (try A) on S2_3: crows over the crown (taken by colour)
+S1_3	ef89779c-de7f-47a7-83de-379cd3d145e2	upload: S1_3 (for the fallen branch, try B)
+F2R.B	66e007d1-46a8-474f-9b79-428bb65b1fe8	render (try B) on S1_3: the branch along the fence top, the strip by the house clear
+S3R	1d62f8af-a41f-46eb-9ffe-a611dc964da0	render (try A) on S2_3: the shaker, the catching frame and the bin
+F2	-	local (try B): S1_3 with the branch along the fence foot taken from F2R.B (19-stage.py f2b)
+F3	-	local: S2_3 with the hail of coins (gold only) and the smashed greenhouse roof from F3R (19-stage.py f3)
+S3_1	2332a7c8-cc49-46ae-b81f-a846928e5e4b	upload: F3 with the yellow shaker taken from S3R as one object
+S3R.B	7be349f6-10f0-450d-ae95-679d6460a35c	render (try B) on S3_1: the catching frame and the bin (taken by steel colour)
+S3R.C	1d1e9c20-20eb-451b-8528-0369a4857e74	render (try C, same request as S3R.B): S3R.B sat in the queue for 20 min, never started or charged
+S3_2	-	local: S3_1 with the tray from S3R.C, pulled in x0.82 toward the trunk (19-stage.py tray_bin)
+S3_3	59a7ec13-63b9-4832-a621-ba0ce28a4a9b	upload: S3_2 with the bin from S3R.C
+S3SR	c395ed66-2a74-4414-8c1b-8991f91500f1	render (try A) on S3_3: the shake (coins in the tray and the bin, half the crown's coins gone)
+S3_S	-	local: S3_3 with the crown (half its coins) and the coins in the tray and bin from S3SR
+F4	ca76dea4-d60e-4b3d-888e-92a998deaffe	upload: S3_S with the roots under the footing, the cracked footing and the wall crack from F4R (19-stage.py f4)
+S4R	18c77cbe-e761-4aa4-b8e7-1ccafc7c1209	render (try A) on F4: three root-barrier panels along the house
+S4_1	-	local: F4 with the first barrier sheet, in the cut face, from S4R (19-stage.py)
+S4_2	-	local: S4_1 with the second panel on the lawn, from S4R
+S4_3	-	local: S4_2 with the third panel, nearest the house, from S4R (the render's fourth panel left out)
+F5m	-	local: S4_3 with the crows from F5mR, taken by dark colour (19-stage.py take_dark; the coins in their beaks are not taken)
+F5	e3932634-dd38-48e2-9b80-e9d81b0ff84f	upload (local): S4_3 with 60 coins pecked off the crown, each hole filled with leaves cloned from nearby (19-stage.py pluck; no render)
+S5_1R	3df73c89-ffc3-4660-bb65-dc59b25cfb51	render (try A) on F5: the four poles
